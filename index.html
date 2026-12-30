@@ -4387,6 +4387,38 @@ function attachPassNotifListener(){
 }
 
 let adminAllUsers=[],adminAllWithdrawals=[];
+// ── Nouveaux inscrits : notification admin + point vert 7 jours ──
+const NV_7J=7*86400000;
+const nvMs=u=>u.createdAt?.toMillis?.()||(u.createdAt?.seconds||0)*1000;
+const nvNouveau=u=>nvMs(u)>Date.now()-NV_7J;
+let nvStop=null,nvListe=[],nvDernier=0;
+const nvVu=()=>{try{return +localStorage.getItem('tp_admin_vu')||0;}catch(e){return 0;}};
+function nvBadge(){
+  const n=nvListe.filter(u=>nvMs(u)>nvVu()).length;
+  const btn=document.querySelector('[onclick*="switchAdminTab(\'users\')"]');
+  if(btn){btn.querySelector('.nv-b')?.remove();if(n)btn.insertAdjacentHTML('beforeend',` <span class="nv-b" style="background:#DF0024;color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;">${n}</span>`);}
+  return n;
+}
+function nvWatch(){
+  if(nvStop)return;
+  nvStop=onSnapshot(query(collection(db,'users'),where('createdAt','>',new Date(Date.now()-NV_7J))),snap=>{
+    nvListe=snap.docs.map(d=>({id:d.id,...d.data()}));
+    const ajout=nvListe.filter(u=>!adminAllUsers.some(x=>x.id===u.id));
+    if(ajout.length){adminAllUsers.push(...ajout);renderUsersList();}
+    const n=nvBadge();
+    if(n>nvDernier)notify('🆕',n>1?`${n} nouveaux inscrits`:'1 nouvel inscrit','Voir dans Clients et receveurs');
+    nvDernier=n;
+  },e=>console.warn('[nouveaux]',e));
+}
+function nvPoints(){
+  for(const u of adminGetVisibleFilteredUsers().filter(nvNouveau)){
+    const el=document.querySelector(`#adminUsersList [onclick*="'${u.id}'"],#adminUsersList [onchange*="'${u.id}'"]`);
+    el?.insertAdjacentHTML('beforebegin','<span title="Nouveau" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;margin-right:6px;flex-shrink:0;"></span>');
+  }
+}
+document.addEventListener('click',e=>{if(e.target.closest?.('[onclick*="switchAdminTab(\'users\')"]')){try{localStorage.setItem('tp_admin_vu',Date.now());}catch(x){}nvDernier=0;nvBadge();}});
+auth.onAuthStateChanged(()=>{if(nvStop){nvStop();nvStop=null;}nvListe=[];nvDernier=0;});
+
 let adminCurrentRoleFilter='all',adminCurrentWdFilter='pending';
 window.switchAdminTab=(tab)=>{if(tab==='voix')renderAdminVoices();document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.admin-nav-btn').forEach(b=>b.classList.remove('active'));document.getElementById('adminTab-'+tab)?.classList.add('active');document.querySelectorAll('.admin-nav-btn').forEach(b=>{const oc=b.getAttribute('onclick')||'';if(oc.includes("switchAdminTab('"+tab+"'"))b.classList.add('active');});};
 // Annuaire public : uniquement nom + organisation des directeurs approuvés
@@ -4443,7 +4475,7 @@ async function loadAdminDashboard(){
     try{const tc=await getCountFromServer(collection(db,'tickets'));document.getElementById('aStat-tickets').textContent=tc.data().count;}catch(e){document.getElementById('aStat-tickets').textContent='—';}
     try{const wdSnap=await getDocs(collection(db,'withdrawal_requests'));adminAllWithdrawals=wdSnap.docs.map(d=>({id:d.id,...d.data()}));}catch(e){console.warn('[admin] withdrawal_requests',e);adminAllWithdrawals=[];}
     adminAllWithdrawals.push(...await loadServerPayouts());document.getElementById('aStat-withdraws').textContent=adminAllWithdrawals.filter(w=>w.status==='pending').length;
-    renderDashPending();renderOwnersList();renderDirecteursList();renderUsersList();renderWithdrawalsList();
+    renderDashPending();renderOwnersList();renderDirecteursList();renderUsersList();renderWithdrawalsList();nvWatch();
   }catch(e){console.error('Admin dashboard error:',e);notify('❌','Erreur admin',e.code||e.message);}
 }
 function renderDashPending(){const pendingDirs=adminAllUsers.filter(u=>u.status==='pending'&&u.role==='receiver');const cont=document.getElementById('adminDashPending');if(!pendingDirs.length){cont.innerHTML='<div style="text-align:center;color:#555;padding:16px;font-size:13px;">Aucun receveur en attente ✅</div>';return;}cont.innerHTML=pendingDirs.map(u=>renderAdminUserCard(u,true)).join('');}
@@ -4510,7 +4542,8 @@ function renderOwnersList(){const owners=adminAllUsers.filter(u=>u.role==='owner
 function renderDirecteursList(){const dirs=adminAllUsers.filter(u=>u.role==='directeur');const q=(document.getElementById('directeurSearch')?.value||'').toLowerCase();const filtered=q?dirs.filter(u=>(u.name+u.email+(u.org||'')).toLowerCase().includes(q)):dirs;const cont=document.getElementById('adminDirecteursList');if(!filtered.length){cont.innerHTML='<div style="text-align:center;color:#555;padding:30px;font-size:13px;">Aucun directeur</div>';return;}cont.innerHTML=filtered.map(u=>renderAdminUserCard(u)).join('');}
 let adminSelectedUsers=new Set();
 function adminGetVisibleFilteredUsers(){let users=adminAllUsers;if(adminCurrentRoleFilter!=='all')users=users.filter(u=>u.role===adminCurrentRoleFilter);const q=(document.getElementById('userSearch')?.value||'').toLowerCase();if(q)users=users.filter(u=>(u.name+u.email+(u.walletId||'')).toLowerCase().includes(q));return users;}
-function renderUsersList(){const users=adminGetVisibleFilteredUsers();const cont=document.getElementById('adminUsersList');cont.innerHTML=`<div style="color:#888;font-size:12px;margin-bottom:12px;">${users.length} utilisateur(s)</div>`;if(!users.length){cont.innerHTML+='<div style="text-align:center;color:#555;padding:30px;font-size:13px;">Aucun utilisateur</div>';updateAdminBulkBar();updateAdminSelectAllLabel();return;}cont.innerHTML+=users.map(u=>renderAdminUserCard(u,false,true)).join('');updateAdminBulkBar();updateAdminSelectAllLabel();}
+function renderUsersList(){nvCarte();nvPoints();}
+function nvCarte(){const users=adminGetVisibleFilteredUsers();const cont=document.getElementById('adminUsersList');cont.innerHTML=`<div style="color:#888;font-size:12px;margin-bottom:12px;">${users.length} utilisateur(s)</div>`;if(!users.length){cont.innerHTML+='<div style="text-align:center;color:#555;padding:30px;font-size:13px;">Aucun utilisateur</div>';updateAdminBulkBar();updateAdminSelectAllLabel();return;}cont.innerHTML+=users.map(u=>renderAdminUserCard(u,false,true)).join('');updateAdminBulkBar();updateAdminSelectAllLabel();}
 window.adminToggleUserCheck=(uid)=>{if(adminSelectedUsers.has(uid))adminSelectedUsers.delete(uid);else adminSelectedUsers.add(uid);updateAdminBulkBar();updateAdminSelectAllLabel();};
 window.adminToggleSelectAll=()=>{
   const users=adminGetVisibleFilteredUsers();
