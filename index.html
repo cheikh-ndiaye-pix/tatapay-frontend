@@ -595,7 +595,7 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
         </div>
         <div id="recvAssignCard" style="display:none;background:linear-gradient(135deg,#009A4418,#0ea5e910);border:1.5px solid #009A4455;border-radius:16px;padding:14px 16px;margin-bottom:16px;"><div style="font-size:11px;color:#34d399;font-weight:900;letter-spacing:1.5px;margin-bottom:6px;">✅ MON BUS · DAKAR DEM DIKK</div><div id="recvAssignBody"></div></div>
         <button onclick="openMyDocs()" style="width:100%;background:#0ea5e918;border:1.5px solid #0ea5e966;border-radius:14px;padding:14px;color:#7dd3fc;font-weight:900;font-size:14px;font-family:'Space Grotesk',sans-serif;cursor:pointer;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px;"><span style="font-size:20px;">📎</span> Mes documents (photo, CNI, diplôme, CV)</button>
-        <div id="recvAutoPayCard" style="background:linear-gradient(135deg,#1DA1F214,#7c3aed10);border:1.5px solid #1DA1F244;border-radius:16px;padding:14px 16px;margin-bottom:16px;">
+        <div id="recvAutoPayCard" style="display:none;background:linear-gradient(135deg,#1DA1F214,#7c3aed10);border:1.5px solid #1DA1F244;border-radius:16px;padding:14px 16px;margin-bottom:16px;">
           <div style="font-weight:800;font-size:14px;margin-bottom:6px;">⚡ Détection automatique des paiements</div>
           <div id="tpAutoStatus" style="font-size:12px;color:#9bc;line-height:1.6;margin-bottom:10px;"></div>
           <div id="tpAutoBtns" style="display:none;gap:8px;flex-wrap:wrap;">
@@ -6293,7 +6293,7 @@ async function tpRenderCard(){
   const st=document.getElementById('tpAutoStatus'),btns=document.getElementById('tpAutoBtns'),tb=document.getElementById('tpToggleBtn');
   if(!st)return;
   const P=tpPlugin();
-  if(!P){st.innerHTML='Disponible dans l\'application Android TataPay : elle lit les SMS Wave / Orange Money reçus et valide les tickets toute seule.';if(btns)btns.style.display='none';return;}
+  if(!P){const c=document.getElementById('recvAutoPayCard');if(c)c.style.display='none';return;}{const c=document.getElementById('recvAutoPayCard');if(c)c.style.display='block';}
   let a={sms:false,notif:false};try{a=await P.status();}catch(e){}
   st.innerHTML=(tpOn()?'🟢 Activée':'⏸️ En pause')+' · SMS : '+(a.sms?'✅':'❌')+' · Notifications : '+(a.notif?'✅':'❌');
   if(btns)btns.style.display='flex';if(tb)tb.textContent=tpOn()?'⏸️ Désactiver':'▶️ Activer';
