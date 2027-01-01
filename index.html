@@ -262,6 +262,26 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
 </style>
 <style>#modalRecvOwners,[onclick*="reopenRecvOwners"]{display:none!important}</style>
 <style>#recvVerserBtn{display:none!important}</style>
+<style id="tripLandscapeCss">
+/* Trajet : téléphone incliné = carte en plein écran */
+@media (orientation:landscape) and (max-height:600px){
+  #modalTripRoute{overflow:hidden!important}
+  #modalTripRoute #tripMap{position:fixed!important;inset:0!important;margin:0!important;border-radius:0!important;min-height:0!important}
+  #modalTripRoute #tripInfo,#modalTripRoute #tripStops,#modalTripRoute #tripGpsStatus{display:none!important}
+  #modalTripRoute>div:first-child{position:fixed;z-index:1100;top:8px;right:calc(8px + env(safe-area-inset-right,0px));padding:0!important}
+  #modalTripRoute>div:first-child>div{display:none}
+  #modalTripRoute>div:first-child>button{background:#06120ae6!important;font-size:18px}
+  #modalTripRoute #tripFollowBtn{position:fixed;z-index:1100;bottom:12px;right:calc(12px + env(safe-area-inset-right,0px))}
+  #modalTripRoute #tripDistInfo{position:fixed;z-index:1100;bottom:12px;left:12px;max-width:55%;margin:0!important;background-color:#06120a}
+}
+</style>
+<script>
+(function(){
+  function refaireCarte(){setTimeout(function(){window.dispatchEvent(new Event('tp-carte'));},350);}
+  window.addEventListener('orientationchange',refaireCarte);
+  try{window.matchMedia('(orientation:landscape)').addEventListener('change',refaireCarte);}catch(e){}
+})();
+</script>
 </head>
 <body>
 <div id="app">
@@ -591,7 +611,7 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
           <button class="btn btn-secondary btn-full" style="margin-top:10px;font-size:13px;" onclick="recvMarkStop()">📍 Marquer cet arrêt (je suis ici)</button>
         </div>
         <div id="recvAssignCard" style="display:none;background:linear-gradient(135deg,#009A4418,#0ea5e910);border:1.5px solid #009A4455;border-radius:16px;padding:14px 16px;margin-bottom:16px;"><div style="font-size:11px;color:#34d399;font-weight:900;letter-spacing:1.5px;margin-bottom:6px;">✅ MON BUS · DAKAR DEM DIKK</div><div id="recvAssignBody"></div></div>
-        <button onclick="openMyDocs()" style="width:100%;background:#0ea5e918;border:1.5px solid #0ea5e966;border-radius:14px;padding:14px;color:#7dd3fc;font-weight:900;font-size:14px;font-family:'Space Grotesk',sans-serif;cursor:pointer;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px;"><span style="font-size:20px;">📎</span> Mes documents (photo, CNI, diplôme, CV)</button>
+        <button onclick="openMyDocs()" style="width:100%;background:#0ea5e918;border:1.5px solid #0ea5e966;border-radius:14px;padding:14px;color:#7dd3fc;font-weight:900;font-size:14px;font-family:'Space Grotesk',sans-serif;cursor:pointer;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px;"><span style="font-size:20px;">📎</span> Mes documents (photo, CNI, CV)</button>
         <div id="recvAutoPayCard" style="display:none;background:linear-gradient(135deg,#1DA1F214,#7c3aed10);border:1.5px solid #1DA1F244;border-radius:16px;padding:14px 16px;margin-bottom:16px;">
           <div style="font-weight:800;font-size:14px;margin-bottom:6px;">⚡ Détection automatique des paiements</div>
           <div id="tpAutoStatus" style="font-size:12px;color:#9bc;line-height:1.6;margin-bottom:10px;"></div>
@@ -1555,7 +1575,7 @@ const _EN={
 "Scannez le QR du bus pour acheter votre ticket, ou votre ticket déjà montré par le receveur pour le recevoir, même sans connexion.":"Scan the bus QR code to buy your ticket, or the ticket shown by the conductor to receive it, even offline.",
 'Scanner':'Scan','À payer':'To pay','Payer →':'Pay →','En attente du receveur…':'Waiting for the conductor…','Ligne:':'Line:','Trajet:':'Trip:','Section:':'Section:','Prix:':'Price:','Zone:':'Zone:',
 'Où allez-vous ? (ex: Kounoune)':'Where are you going? (e.g. Kounoune)','Conditions Générales':'Terms & Conditions','Politique de confidentialité':'Privacy Policy',"J'accepte les":'I accept the','et la':'and the',
-'Pièce d\'identité (CNI) — Recto *':'ID card (CNI) — Front *','Pièce d\'identité (CNI) — Verso *':'ID card (CNI) — Back *','Photo (selfie) *':'Photo (selfie) *','Diplôme (optionnel)':'Diploma (optional)','CV (optionnel)':'CV (optional)','Numéro CNI *':'CNI number *',
+'Pièce d\'identité (CNI) — Recto *':'ID card (CNI) — Front *','Pièce d\'identité (CNI) — Verso *':'ID card (CNI) — Back *','Photo (selfie) *':'Photo (selfie) *','CV (optionnel)':'CV (optional)','Numéro CNI *':'CNI number *',
 'Directeur de GIE *':'GIE Director *','GIE (Groupement) *':'GIE (Group) *','Prérequis':'Requirements',"Aucun frais d'inscription n'est demandé.":'No registration fee is required.','Choisir les propriétaires':'Choose the owners',
 "Candidater chez d'autres propriétaires":'Apply to other owners','Envoyer ma candidature':'Send my application',
 // notifications / chargements
@@ -3457,10 +3477,10 @@ window.adminVoirDocs=async(uid)=>{
 window.openMyDocs=async()=>{
   try{const snap=await getDoc(docsRef(S.uid));if(snap.exists())Object.assign(S.profile,snap.data());}catch(e){console.warn('[mes documents]',e);}
   document.getElementById('myDocsEl')?.remove();
-  const rows=[['photoUrl','Photo (selfie)'],['idDocRectoUrl','CNI recto'],['idDocVersoUrl','CNI verso'],['diplomaUrl','Diplôme (optionnel)'],['cvUrl','CV (optionnel)']];
+  const rows=[['photoUrl','Photo (selfie)'],['idDocRectoUrl','CNI recto'],['idDocVersoUrl','CNI verso'],['cvUrl','CV (optionnel)']];
   const div=document.createElement('div');div.id='myDocsEl';
   div.style.cssText='position:fixed;inset:0;z-index:700;background:#000000cc;display:flex;align-items:flex-end;justify-content:center;';
-  div.innerHTML=`<div style="background:#0c1f12;border-radius:24px 24px 0 0;width:100%;max-width:430px;max-height:92vh;overflow-y:auto;padding:20px 22px 30px;border:1px solid #009A4422;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><div style="font-weight:900;font-size:18px;">📎 Mes documents</div><button onclick="document.getElementById('myDocsEl').remove()" style="background:#ffffff15;border:none;border-radius:10px;padding:8px 12px;color:#aaa;cursor:pointer;">✕</button></div><div style="font-size:12px;color:#aaa;margin-bottom:14px;line-height:1.6;">Choisissez seulement ceux à envoyer ou remplacer. Photos réduites automatiquement ; les PDF lourds (diplôme, CV) sont convertis en image automatiquement.</div>`+rows.map(([k,l])=>`<div class="input-wrap"><label class="input-label">${l} ${S.profile?.[k]?'<span style="color:#34d399;">✅ déjà envoyé</span>':''}</label><input class="input-field" id="md_${k}" type="file" accept="image/*,.pdf"/></div>`).join('')+`<button id="myDocsSave" class="btn btn-primary btn-full" onclick="saveMyDocs()">📤 Envoyer</button></div>`;
+  div.innerHTML=`<div style="background:#0c1f12;border-radius:24px 24px 0 0;width:100%;max-width:430px;max-height:92vh;overflow-y:auto;padding:20px 22px 30px;border:1px solid #009A4422;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><div style="font-weight:900;font-size:18px;">📎 Mes documents</div><button onclick="document.getElementById('myDocsEl').remove()" style="background:#ffffff15;border:none;border-radius:10px;padding:8px 12px;color:#aaa;cursor:pointer;">✕</button></div><div style="font-size:12px;color:#aaa;margin-bottom:14px;line-height:1.6;">Choisissez seulement ceux à envoyer ou remplacer. Photos réduites automatiquement ; les PDF lourds (CV) sont convertis en image automatiquement.</div>`+rows.map(([k,l])=>`<div class="input-wrap"><label class="input-label">${l} ${S.profile?.[k]?'<span style="color:#34d399;">✅ déjà envoyé</span>':''}</label><input class="input-field" id="md_${k}" type="file" accept="image/*,.pdf"/></div>`).join('')+`<button id="myDocsSave" class="btn btn-primary btn-full" onclick="saveMyDocs()">📤 Envoyer</button></div>`;
   document.body.appendChild(div);
 };
 window.saveMyDocs=async()=>{
@@ -3491,7 +3511,7 @@ window.viewDoc=async(url,label)=>{
   document.body.appendChild(ov);
 };
 function _docGallery(r){
-  const items=[['photoUrl','🪪','Photo'],['idDocRectoUrl','🆔','CNI recto'],['idDocVersoUrl','🆔','CNI verso'],['diplomaUrl','🎓','Diplôme'],['cvUrl','📄','CV']];
+  const items=[['photoUrl','🪪','Photo'],['idDocRectoUrl','🆔','CNI recto'],['idDocVersoUrl','🆔','CNI verso'],['cvUrl','📄','CV']];
   const none=!items.some(([k])=>r[k]);
   const errLine=none?`<div style="background:#FF6B0015;border:1px solid #FF6B0044;border-radius:10px;padding:9px 12px;font-size:12px;color:#FFB97A;line-height:1.5;">⚠️ ${r._docErr||'Aucun document envoyé. Le receveur doit les envoyer depuis « Mes documents » sur son accueil.'}</div>`:'';
   return `<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">${errLine}`+items.map(([k,ic,lb])=>{
@@ -3594,7 +3614,7 @@ window.openDirReceiverDetail=async(receiverUid,backOwnerUid)=>{
       <div style="font-size:11px;font-weight:800;color:#7dd3fc;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">📎 Documents</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;">
         ${_dirDocChip(r.cvUrl,'📄','CV')}
-        ${_dirDocChip(r.diplomaUrl,'🎓','Diplôme')}
+        
         ${_dirDocChip(r.photoUrl,'🪪','Photo')}
         ${_dirDocChip(r.idDocRectoUrl,'🆔','CNI recto')}
         ${_dirDocChip(r.idDocVersoUrl,'🆔','CNI verso')}
@@ -6428,6 +6448,7 @@ let tripMap=null,tripLayer=null,tripTimer=null,tripMe=null,tripWatch=null,tripFi
 function _tripGpFresh(){const g=window._tripPos;return !!(g&&Date.now()-g.t<180000);}
 function _tripFollowBtn(){const b=document.getElementById('tripFollowBtn');if(b)b.textContent=tripFollow?'🗺️ Vue d\'ensemble':'📍 Me suivre';}
 function _tripGpsSet(msg,ok){const e=document.getElementById('tripGpsStatus');if(e){e.textContent=msg;e.style.color=ok?'#4ade80':'#fbbf24';}}
+window.addEventListener('tp-carte',()=>{if(tripMap)tripMap.invalidateSize();});
 function _tripEnsureMap(){
   if(tripMap)return;
   tripMap=L.map(document.getElementById('tripMap'),{zoomControl:true,attributionControl:false});
@@ -6680,7 +6701,7 @@ async function tripLoad(){
         _tripUpdateDest();
       }
     }
-    if(!live&&!H){info.innerHTML='⏳ Le trajet du bus est en cours d’enregistrement. L’itinéraire apparaîtra ici dans quelques minutes (mise à jour automatique).'+(()=>{const g=window._tripDbg||{};return '<br><span style="color:#888;font-size:11px;">Détail : véhicule '+_escH(String(g.veh||t.vehicle||'?'))+' · positions du jour : '+all.length+' (après le ticket : '+r.pts.length+') · destination trouvée : '+(g.dest?'oui':'non')+' · point de montée : '+(g.org?'oui':'non')+' · trajets enregistrés : '+(g.docs||0)+'</span>';})();_tripMoveMe(true);return;}
+    if(!live&&!H){info.innerHTML='⏳ Le trajet du bus est en cours d’enregistrement. L’itinéraire apparaîtra ici dans quelques minutes (mise à jour automatique).';_tripMoveMe(true);return;}
     const last=live?r.pts[r.pts.length-1]:null;
     let cur=null;if(live)cur={lat:last.a,lng:last.o};else if(H&&H.cur)cur=H.cur;
     const gpOk=_tripGpFresh();if(gpOk)cur={lat:window._tripPos.lat,lng:window._tripPos.lng};
