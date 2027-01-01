@@ -419,7 +419,6 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
       <div class="app-lang-hint" style="font-size:11px;color:#888;margin-top:6px;line-height:1.5;"></div>
     </div>
     <div id="fieldPhone" style="display:none"><div class="input-wrap"><label class="input-label">Numéro où vous joindre *</label><input class="input-field" id="authPhone" type="tel" placeholder="77 123 45 67"/><div style="font-size:11px;color:#FDEF42;margin-top:6px;line-height:1.5;">Mettez un numéro où vous êtes joignable.</div></div></div>
-    <div id="fieldCni" style="display:none"><div class="input-wrap"><label class="input-label">Numéro de CNI *</label><input class="input-field" id="authCni" inputmode="numeric" placeholder="Numéro inscrit sur votre carte d'identité"/><div style="font-size:11px;color:#888;margin-top:6px;">Un seul compte par carte d'identité et par numéro de téléphone.</div></div></div>
     <div id="fieldAboCGU" style="display:none;margin-bottom:14px;"><div style="background:#FDEF4214;border:1px solid #FDEF4255;border-radius:12px;padding:10px 14px;font-size:12px;line-height:1.6;margin-bottom:8px;"><span id="aboNote" style="display:none;">💳 Abonnement <b>100 FCFA par mois</b>.<br></span>🚫 Une seule inscription par personne.</div><label style="display:flex;gap:8px;font-size:11px;color:#888;line-height:1.5;"><input type="checkbox" id="authAboCGU"/><span>J'accepte les <span onclick="event.preventDefault();openModal('modalCGU')" style="color:#0ea5e9;text-decoration:underline;">Conditions Générales</span> et la <span onclick="event.preventDefault();openModal('modalPrivacy')" style="color:#0ea5e9;text-decoration:underline;">Politique de confidentialité</span>.</span></label></div>
     <div id="fieldsReceiver" style="display:none;">
       <div style="background:#FF6B0010;border:1px solid #FF6B0033;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#FF6B00;line-height:1.6;">🎫 Receveur AFTU / CAPTRANS : indiquez le bus sur lequel vous travaillez. Votre compte est ensuite prêt à encaisser les tickets.</div>
@@ -428,7 +427,6 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
         • Âge : 18 à 55 ans<br/>
         • Niveau d'études : sait lire, écrire et compter (niveau CM2 minimum)
       </div>
-      <div class="input-wrap"><label class="input-label">Adresse / Quartier *</label><input class="input-field" id="authAddress" placeholder="ex: Médina, Dakar"/></div>
       <div style="background:#1DA1F218;border:1px solid #1DA1F244;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:12px;color:#9bd4ff;line-height:1.6;">📲 <b>Paiements Wave / Orange Money</b><br/>Les clients paieront en scannant votre QR Wave / Orange Money collé dans le bus (ils ne tapent pas votre numéro). Ce numéro sert à retrouver vos paiements : vérifiez que c'est bien celui de votre compte Wave ou Orange Money.</div>
       <div class="input-wrap"><label class="input-label">Opérateur *</label><select class="input-field" id="authRecvPayOp"><option value="">Choisir…</option><option value="wave">🌊 Wave</option><option value="orange">🟠 Orange Money</option><option value="none">Je n'ai ni Wave ni Orange Money</option></select></div>
       <div class="input-wrap" id="authRecvPayNumWrap"><label class="input-label">Numéro Wave / Orange Money (laissez vide si c'est le même que votre téléphone)</label><input class="input-field" id="authRecvPayNum" type="tel" inputmode="tel" placeholder="ex: 77 123 45 67"/></div>
@@ -441,7 +439,6 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
       <div class="input-wrap"><label class="input-label">Photo (selfie) *</label><input class="input-field" id="authRecvPhoto" type="file" accept="image/*"/></div>
       <div class="input-wrap"><label class="input-label">Pièce d'identité (CNI) — Recto *</label><input class="input-field" id="authRecvIdDocRecto" type="file" accept="image/*,.pdf"/></div>
       <div class="input-wrap"><label class="input-label">Pièce d'identité (CNI) — Verso *</label><input class="input-field" id="authRecvIdDocVerso" type="file" accept="image/*,.pdf"/></div>
-      <div class="input-wrap"><label class="input-label">Diplôme (optionnel)</label><input class="input-field" id="authRecvDiploma" type="file" accept="image/*,.pdf"/></div>
       <div class="input-wrap"><label class="input-label">CV (optionnel)</label><input class="input-field" id="authRecvCV" type="file" accept="image/*,.pdf"/></div>
       <div style="background:#009A4412;border:1px solid #009A4444;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#34d399;line-height:1.6;">✅ Aucun frais d'inscription n'est demandé.</div>
       <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;">
@@ -1208,7 +1205,7 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
     <div style="height:3px;background:linear-gradient(90deg,#009A44 33%,#FDEF42 33% 66%,#DF0024 66%);border-radius:24px 24px 0 0;"></div>
     <div class="modal-header"><div style="font-weight:900;font-size:18px;">📄 Conditions Générales</div><button class="modal-close" onclick="closeModal('modalCGU')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
     <div class="modal-body" style="max-height:60vh;overflow-y:auto;font-size:12px;color:#aaa;line-height:1.7;">
-      <p><b>Un seul compte par personne.</b> Il est interdit de s'inscrire plusieurs fois. Une carte d'identité et un numéro de téléphone ne peuvent servir qu'à un seul compte. Les comptes en double ou créés avec de fausses informations peuvent être suspendus.</p>
+      <p><b>Un seul compte par personne.</b> Il est interdit de s'inscrire plusieurs fois. Un numéro de téléphone ne peut servir qu'à un seul compte. Les comptes en double ou créés avec de fausses informations peuvent être suspendus.</p>
       <p><b>Abonnement client.</b> Il n’y a pas de mois gratuit. Dès que le service d’abonnement est activé, l'abonnement coûte 100 FCFA par mois, à envoyer par Wave ou Orange Money au 77 860 35 51. Un nouveau compte s’ouvre après le paiement. Pour les comptes existants, un rappel apparaît le 5, un avertissement le 7, et le compte est mis en attente à partir du 10 s'il n'est pas réglé. Il est rouvert après vérification du paiement. Un mois impayé reste dû.</p>
       <p><b>Texte à personnaliser.</b> Ceci est un texte générique de démonstration — remplacez-le par les Conditions Générales d'Utilisation réelles de TataPay avant mise en production.</p>
       <p>En utilisant TataPay en tant que receveur, vous vous engagez à : effectuer les encaissements de tickets conformément aux tarifs affichés, reverser les recettes à AFTU / CAPTRANS selon les modalités fixées par l'entreprise, et signaler toute anomalie technique ou financière à votre dépôt.</p>
@@ -1221,11 +1218,11 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
     <div style="height:3px;background:linear-gradient(90deg,#009A44 33%,#FDEF42 33% 66%,#DF0024 66%);border-radius:24px 24px 0 0;"></div>
     <div class="modal-header"><div style="font-weight:900;font-size:18px;">🔒 Politique de confidentialité</div><button class="modal-close" onclick="closeModal('modalPrivacy')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
     <div class="modal-body" style="max-height:60vh;overflow-y:auto;font-size:12px;color:#aaa;line-height:1.7;">
-      <p><b>Un seul compte par personne.</b> Il est interdit de s'inscrire plusieurs fois. Une carte d'identité et un numéro de téléphone ne peuvent servir qu'à un seul compte. Les comptes en double ou créés avec de fausses informations peuvent être suspendus.</p>
+      <p><b>Un seul compte par personne.</b> Il est interdit de s'inscrire plusieurs fois. Un numéro de téléphone ne peut servir qu'à un seul compte. Les comptes en double ou créés avec de fausses informations peuvent être suspendus.</p>
       <p><b>Abonnement client.</b> Il n’y a pas de mois gratuit. Dès que le service d’abonnement est activé, l'abonnement coûte 100 FCFA par mois, à envoyer par Wave ou Orange Money au 77 860 35 51. Un nouveau compte s’ouvre après le paiement. Pour les comptes existants, un rappel apparaît le 5, un avertissement le 7, et le compte est mis en attente à partir du 10 s'il n'est pas réglé. Il est rouvert après vérification du paiement. Un mois impayé reste dû.</p>
-      <p><b>Données des clients.</b> Le nom, l'e-mail, le téléphone et les paiements d'abonnement sont enregistrés pour gérer le compte. Le numéro de CNI sert à empêcher les doubles comptes : seule une empreinte numérique est conservée.</p>
+      <p><b>Données des clients.</b> Le nom, l'e-mail, le téléphone et les paiements d'abonnement sont enregistrés pour gérer le compte. Le numéro de téléphone sert à empêcher les doubles comptes.</p>
       <p><b>Texte à personnaliser.</b> Ceci est un texte générique de démonstration — remplacez-le par la Politique de confidentialité réelle de TataPay avant mise en production.</p>
-      <p>Les données collectées (nom, contact, adresse, photo, pièce d'identité, et le cas échéant diplôme/CV) sont utilisées uniquement pour vérifier votre identité et enregistrer votre compte de receveur AFTU / CAPTRANS. Elles ne sont pas partagées avec des tiers en dehors de ce cadre.</p>
+      <p>Les données collectées (nom, contact, photo, pièce d'identité, et le cas échéant CV) sont utilisées uniquement pour vérifier votre identité et enregistrer votre compte de receveur AFTU / CAPTRANS. Elles ne sont pas partagées avec des tiers en dehors de ce cadre.</p>
       <p>Vous pouvez demander la suppression de vos documents à AFTU / CAPTRANS ou à l'administrateur de la plateforme.</p>
     </div>
   </div>
@@ -1506,7 +1503,7 @@ window.goAuth=(mode,role)=>{
   document.getElementById('authSubmitBtn').textContent=S.isReg?'Créer mon compte':'Se connecter';
   document.getElementById('authSwitchText').textContent=S.isReg?'Déjà inscrit ?':'Pas de compte ?';
   document.getElementById('authSwitchLink').textContent=S.isReg?'Se connecter':"S'inscrire";
-  ['fieldName','fieldPhone','fieldCni','fieldPass2','hintEmail'].forEach(id=>document.getElementById(id).style.display=S.isReg?'block':'none');
+  ['fieldName','fieldPhone','fieldPass2','hintEmail'].forEach(id=>document.getElementById(id).style.display=S.isReg?'block':'none');
   show('screenAuth');
   // Resynchronise l'onglet de rôle actif ET les champs additionnels correspondants.
   // Avant ce correctif, goAuth() cachait les champs (fieldsReceiver, etc.) sans jamais
@@ -1782,7 +1779,6 @@ window.doAuth=async()=>{
         if(!document.getElementById('authRecvIdDocRecto')?.files[0]){loader('',false);notify('⚠️','Pièce d\'identité','Ajoutez la photo recto de votre pièce d\'identité.');return;}
         if(!document.getElementById('authRecvIdDocVerso')?.files[0]){loader('',false);notify('⚠️','Pièce d\'identité','Ajoutez la photo verso de votre pièce d\'identité.');return;}
       }
-      if(S.authRole==='receiver'&&!(document.getElementById('authAddress')?.value.trim())){loader('',false);notify('⚠️','Adresse','Entrez votre adresse.');return;}
       if(S.authRole==='receiver'){
         const _g=id=>(document.getElementById(id)?.value||'').trim();
         if(!_g('authRecvVehicle')){loader('',false);notify('⚠️','Bus','Entrez le numéro de votre bus.');return;}
@@ -1791,9 +1787,8 @@ window.doAuth=async()=>{
         if(!_g('authRecvZone')){loader('',false);notify('⚠️','Dépôt','Entrez votre dépôt.');return;}
       }
       if(S.authRole!=='passenger'&&S.authRole!=='receiver'){loader('',false);notify('⚠️','Compte','Ce type de compte n\'est pas disponible.');return;}
-      const telU=normTel(document.getElementById('authPhone').value),cniU=(document.getElementById('authCni')?.value||'').replace(/[\s.-]/g,'');
+      const telU=normTel(document.getElementById('authPhone').value);
       if(!/^\d{9,15}$/.test(telU)){loader('',false);notify('⚠️','Téléphone','Entrez un numéro de téléphone valide.');return;}
-      if(!/^\d{12,17}$/.test(cniU)){loader('',false);notify('⚠️','CNI','Entrez le numéro de votre carte d\'identité (chiffres uniquement).');return;}
       if(S.authRole==='passenger'&&!document.getElementById('authAboCGU').checked){loader('',false);notify('⚠️','Conditions','Veuillez accepter les conditions et la politique de confidentialité.');return;}
       _authFlowInProgress=true;
       let cred;
@@ -1811,7 +1806,7 @@ window.doAuth=async()=>{
       const uid=cred.user.uid;
       const phone=document.getElementById('authPhone').value.trim();
       try{
-      try{await reserverIdentite(uid,S.authRole,telU,cniU);}
+      try{await reserverIdentite(uid,S.authRole,telU);}
       catch(eU){
         if(eU.code==='tata/deja'){try{await deleteUser(cred.user);}catch(_){await signOut(auth);}throw eU;}
         if(eU.code==='permission-denied'&&SIMULATION)notify('⚠️','Règles Firestore','Contrôle des doublons inactif : ajoutez les nouvelles règles.');
@@ -1822,8 +1817,6 @@ window.doAuth=async()=>{
         await setDoc(doc(db,'users',uid),{walletId,name,email,phone,role:'passenger',status:'approved',balance:WELCOME_BALANCE,lang:S.regLang||S.lang||'fr',createdAt:serverTimestamp()});
         await setDoc(doc(db,'wallets',walletId),{uid,role:'passenger'});
       }else if(S.authRole==='receiver'){
-        const address=document.getElementById('authAddress')?.value.trim()||'';
-        if(!address){loader('',false);notify('⚠️','Adresse','Entrez votre adresse.');return;}
         const payOpSel=document.getElementById('authRecvPayOp')?.value||'';
         if(!payOpSel){loader('',false);notify('⚠️','Wave / Orange Money','Choisissez votre opérateur, ou « Je n\'ai ni Wave ni Orange Money ».');return;}
         const payNumRaw=(document.getElementById('authRecvPayNum')?.value||'').replace(/\s+/g,'');
@@ -1833,7 +1826,7 @@ window.doAuth=async()=>{
         const docUrls={};
         try{
           const failed=[];
-          const specs=[['photoUrl','Photo','authRecvPhoto'],['idDocRectoUrl','CNI recto','authRecvIdDocRecto'],['idDocVersoUrl','CNI verso','authRecvIdDocVerso'],['diplomaUrl','Diplôme','authRecvDiploma'],['cvUrl','CV','authRecvCV']];
+          const specs=[['photoUrl','Photo','authRecvPhoto'],['idDocRectoUrl','CNI recto','authRecvIdDocRecto'],['idDocVersoUrl','CNI verso','authRecvIdDocVerso'],['cvUrl','CV','authRecvCV']];
           for(const [key,label,inputId] of specs){
             const f=document.getElementById(inputId)?.files[0];if(!f)continue;
             try{docUrls[key]=await fileToStoredDoc(f,key==='cvUrl'?2:1);}
@@ -1845,7 +1838,7 @@ window.doAuth=async()=>{
         const walletId='RV-'+uid.slice(0,6).toUpperCase();
         const _g2=id=>(document.getElementById(id)?.value||'').trim();
         const busInfo={gie:_g2('authRecvGie').trim()||'AFTU / CAPTRANS',vehicle:_g2('authRecvVehicle').toUpperCase().replace(/\s+/g,''),ligne:_g2('authRecvLigne'),trajet:_g2('authRecvTrajet'),section:1,zone:_g2('authRecvZone')};
-        const recvDoc={walletId,name,email,phone,role:'receiver',status:'pending',directeurUid:'',address,...(payNum?{payNumber:payNum,payOp:payOpSel}:{}),...busInfo,today:0,count:0,balance:0,linkedOwnerUids:[],pendingOwnerUids:[],approvedOwnerUids:[],createdAt:serverTimestamp()};
+        const recvDoc={walletId,name,email,phone,role:'receiver',status:'pending',directeurUid:'',...(payNum?{payNumber:payNum,payOp:payOpSel}:{}),...busInfo,today:0,count:0,balance:0,linkedOwnerUids:[],pendingOwnerUids:[],approvedOwnerUids:[],createdAt:serverTimestamp()};
         try{await setDoc(doc(db,'users',uid),recvDoc);}
         catch(eAct){
           // Les règles du serveur peuvent refuser l'activation automatique : on crée alors le compte « en attente » de validation AFTU / CAPTRANS
@@ -2047,12 +2040,12 @@ const ABO_MOIS=['janvier','février','mars','avril','mai','juin','juillet','aoû
 
 function normTel(v){let t=String(v||'').replace(/\D/g,'').replace(/^00/,'');if(t.length===12&&t.startsWith('221'))t=t.slice(3);return t;}
 async function _empreinte(txt){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');}
-async function reserverIdentite(uid,role,tel,cni){
-  const refs=[doc(db,'uniques',await _empreinte(role+':tel:'+tel)),doc(db,'uniques',await _empreinte(role+':cni:'+cni))];
+async function reserverIdentite(uid,role,tel){
+  const ref=doc(db,'uniques',await _empreinte(role+':tel:'+tel));
   await runTransaction(db,async tx=>{
-    const snaps=[await tx.get(refs[0]),await tx.get(refs[1])];
-    snaps.forEach((sn,i)=>{if(sn.exists()&&sn.data().uid!==uid)throw Object.assign(new Error((i?'Cette carte d\'identité':'Ce numéro de téléphone')+' a déjà un compte. Connectez-vous ou utilisez « Mot de passe oublié ».'),{code:'tata/deja'});});
-    snaps.forEach((sn,i)=>{if(!sn.exists())tx.set(refs[i],{uid,ts:serverTimestamp()});});
+    const sn=await tx.get(ref);
+    if(sn.exists()&&sn.data().uid!==uid)throw Object.assign(new Error('Ce numéro de téléphone a déjà un compte. Connectez-vous ou utilisez « Mot de passe oublié ».'),{code:'tata/deja'});
+    if(!sn.exists())tx.set(ref,{uid,ts:serverTimestamp()});
   });
 }
 
