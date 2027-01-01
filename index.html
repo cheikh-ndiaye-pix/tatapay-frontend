@@ -408,6 +408,10 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
       <div style="text-align:center;font-size:12px;color:#6b7280;margin-bottom:2px;">Receveur AFTU / CAPTRANS</div>
       <button class="btn btn-full" style="background:#009A44;color:#fff;border:2px solid #009A44;border-radius:14px;padding:15px 18px;font-size:15px;font-weight:700;letter-spacing:.1px;box-shadow:none;" onclick="goAuth('register','receiver')">Créer un compte receveur</button>
       <button class="btn btn-full" style="background:#fff;color:#0b1a40;border:2px solid #d9e2dc;border-radius:14px;padding:15px 18px;font-size:15px;font-weight:700;letter-spacing:.1px;box-shadow:none;" onclick="goAuth('login','receiver')">Se connecter</button>
+      <div style="text-align:center;"><button style="background:none;border:none;color:#0f3d24;text-decoration:underline;font-weight:700;padding:6px;cursor:pointer;" onclick="goAuth('register','directeur')">Directeur : créer un compte</button></div>
+      <div style="text-align:center;"><button style="background:none;border:none;color:#0f3d24;text-decoration:underline;font-weight:700;padding:6px;cursor:pointer;" onclick="goAuth('login','directeur')">Directeur : se connecter</button></div>
+      <div style="text-align:center;"><button style="background:none;border:none;color:#0f3d24;text-decoration:underline;font-weight:700;padding:6px;cursor:pointer;" onclick="goAuth('register','president')">Président de GIE : créer un compte</button></div>
+      <div style="text-align:center;"><button style="background:none;border:none;color:#0f3d24;text-decoration:underline;font-weight:700;padding:6px;cursor:pointer;" onclick="goAuth('login','president')">Président de GIE : se connecter</button></div>
       <div style="text-align:center;"><button style="background:none;border:none;color:#4b5563;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#FDEF42;text-decoration-thickness:3px;padding:10px;cursor:pointer;font-family:inherit;" onclick="splashView('main')">Retour</button></div>
     </div>
     <div style="display:flex;justify-content:center;gap:14px;margin-top:14px;font-size:11.5px;color:#6b7280;letter-spacing:.2px;">
@@ -428,6 +432,7 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
       <button class="sel-tab" id="tabReceiver" onclick="setRole('receiver')" style="background:transparent;color:#888;font-size:11px;">🎫 Receveur</button>
     </div>
     <div id="fieldName" style="display:none"><div class="input-wrap"><label class="input-label">Nom complet *</label><input class="input-field" id="authName" placeholder="Moussa Diallo"/></div></div>
+    <div id="fieldPrenom" style="display:none"><div class="input-wrap"><label class="input-label">Prénom *</label><input class="input-field" id="authPrenom" placeholder="ex: Moussa"/></div></div>
     <div class="input-wrap"><label class="input-label">E-mail *</label><input class="input-field" id="authEmail" type="email" placeholder="exemple@email.com"/><div id="hintEmail" style="font-size:11px;color:#FDEF42;margin-top:6px;line-height:1.5;display:none;">Mettez votre e-mail personnel : vous y recevrez la notification d’ouverture de votre compte.</div></div>
     <div id="fieldLang" data-notr style="display:none;margin-bottom:14px;">
       <label class="input-label">Langue · Language · Làkk</label>
@@ -442,13 +447,13 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
     <div id="fieldAboCGU" style="display:none;margin-bottom:14px;"><div style="background:#FDEF4214;border:1px solid #FDEF4255;border-radius:12px;padding:10px 14px;font-size:12px;line-height:1.6;margin-bottom:8px;"><span id="aboNote" style="display:none;">💳 Abonnement <b>100 FCFA par mois</b>.<br></span>🚫 Une seule inscription par personne.</div><label style="display:flex;gap:8px;font-size:11px;color:#888;line-height:1.5;"><input type="checkbox" id="authAboCGU"/><span>J'accepte les <span onclick="event.preventDefault();openModal('modalCGU')" style="color:#0ea5e9;text-decoration:underline;">Conditions Générales</span> et la <span onclick="event.preventDefault();openModal('modalPrivacy')" style="color:#0ea5e9;text-decoration:underline;">Politique de confidentialité</span>.</span></label></div>
     <div id="fieldsPresident" style="display:none;"><div class="input-wrap"><label class="input-label">Nom de votre GIE *</label><input class="input-field" id="authPresGie" placeholder="ex: DPL"/></div></div>
     <div id="fieldsReceiver" style="display:none;">
-      <div style="background:#FF6B0010;border:1px solid #FF6B0033;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#FF6B00;line-height:1.6;">🎫 Receveur AFTU / CAPTRANS : indiquez le bus sur lequel vous travaillez. Votre compte est ensuite prêt à encaisser les tickets.</div>
+      <div style="background:#FF6B0010;border:1px solid #FF6B0033;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#FF6B00;line-height:1.6;">🎫 Receveur AFTU / CAPTRANS : indiquez le bus sur lequel vous travaillez. Votre demande est ensuite envoyée à l'administrateur pour validation.</div>
       
       <div style="background:#1DA1F218;border:1px solid #1DA1F244;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:12px;color:#9bd4ff;line-height:1.6;">📲 <b>Paiements Wave / Orange Money</b><br/>Les clients paieront en scannant votre QR Wave / Orange Money collé dans le bus (ils ne tapent pas votre numéro). Ce numéro sert à retrouver vos paiements : vérifiez que c'est bien celui de votre compte Wave ou Orange Money.</div>
       <div class="input-wrap"><label class="input-label">Opérateur *</label><select class="input-field" id="authRecvPayOp"><option value="">Choisir…</option><option value="wave">🌊 Wave</option><option value="orange">🟠 Orange Money</option><option value="none">Je n'ai ni Wave ni Orange Money</option></select></div>
       <div class="input-wrap" id="authRecvPayNumWrap"><label class="input-label">Numéro Wave / Orange Money (laissez vide si c'est le même que votre téléphone)</label><input class="input-field" id="authRecvPayNum" type="tel" inputmode="tel" placeholder="ex: 77 123 45 67"/></div>
       <div style="background:#009A4412;border:1px solid #009A4444;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#34d399;line-height:1.6;">🚌 <b>Mon bus AFTU / CAPTRANS</b></div>
-      <div class="input-wrap"><label class="input-label">GIE *</label><input class="input-field" id="authRecvGie" placeholder="ex: DPL"/></div>
+      <div class="input-wrap"><label class="input-label">GIE *</label><select class="input-field" id="authRecvGie"><option value="">Chargement…</option></select></div>
       <div class="input-wrap"><label class="input-label">Numéro du bus (immatriculation) *</label><input class="input-field" id="authRecvVehicle" placeholder="ex: AA80STA" autocapitalize="characters"/></div>
       <div class="input-wrap"><label class="input-label">Ligne *</label><input class="input-field" id="authRecvLigne" placeholder="ex: 23"/></div>
       <div class="input-wrap"><label class="input-label">Trajet (départ → arrivée) *</label><input class="input-field" id="authRecvTrajet" placeholder="ex: Petersen → Guédiawaye"/></div>
@@ -1870,7 +1875,7 @@ let _deepLink=(()=>{
     const q=new URLSearchParams(location.search);
     const r=DEEP_ROLES[(q.get('role')||'').toLowerCase()];
     if(!r)return null;
-    return{role:r,mode:r==='directeur'||(q.get('mode')||'').toLowerCase()==='login'?'login':'register'};
+    return{role:r,mode:(q.get('mode')||'').toLowerCase()==='login'?'login':'register'};
   }catch(e){return null;}
 })();
 function applyDeepLink(){if(!_deepLink)return;const d=_deepLink;_deepLink=null;goAuth(d.mode,d.role);}
@@ -1890,7 +1895,7 @@ window.goAuth=(mode,role)=>{
   // visuellement d'un précédent passage, ses champs restaient cachés jusqu'à cliquer sur
   // un autre onglet puis y revenir.
   setRole(S.authRole||'passenger');
-  {const sw=document.getElementById('authSwitchLink')?.parentElement;if(sw)sw.style.display=['admin','directeur'].includes(S.authRole)?'none':'block';}
+  {const sw=document.getElementById('authSwitchLink')?.parentElement;if(sw)sw.style.display=S.authRole==='admin'?'none':'block';}
   aboInfoPage();
 };
 // Page d'information affichée à l'inscription d'un client quand l'abonnement est activé
@@ -2043,10 +2048,27 @@ window.setRole=async(r)=>{
   document.getElementById('fieldAboCGU').style.display=(S.isReg&&r==='passenger')?'block':'none';
   {const note=document.getElementById('aboNote');if(note){note.style.display='none';if(S.isReg&&r==='passenger')getDoc(doc(db,'config','abonnement')).then(x=>{note.style.display=x.data()?.actif?'inline':'none';}).catch(e=>console.warn('[abo note]',e));}}
   {const fl=document.getElementById('fieldLang');if(fl){fl.style.display=(S.isReg&&r==='passenger')?'block':'none';if(S.isReg&&r==='passenger'){if(!S.regLang)S.regLang=S.lang||'fr';setAppLang(S.regLang,false);}}}
-  if(S.isReg&&r==='receiver'){document.getElementById('fieldsReceiver').style.display='block';}
+  if(S.isReg&&r==='receiver'){document.getElementById('fieldsReceiver').style.display='block';loadRegGies();}
   document.getElementById('fieldsPresident').style.display=S.isReg&&r==='president'?'block':'none';
+  {const pr=S.isReg&&(r==='president'||r==='directeur');
+   document.getElementById('fieldPrenom').style.display=pr?'block':'none';
+   document.getElementById('fieldPass2').style.display=S.isReg&&!pr?'block':'none';
+   document.querySelector('#fieldName label').textContent=pr?'Nom *':'Nom complet *';
+   document.getElementById('authName').placeholder=pr?'ex: Diop':'Moussa Diallo';
+   document.querySelector('#fieldPhone label').textContent=pr?(r==='president'?'Numéro du GIE *':'Numéro de téléphone *'):'Numéro où vous joindre *';}
   {const po=document.getElementById('authRecvPayOp');if(po&&!po._wired){po._wired=true;po.addEventListener('change',()=>{const w=document.getElementById('authRecvPayNumWrap');if(w)w.style.display=po.value==='none'?'none':'block';});}}
 };
+// Liste des GIE proposés au receveur à l'inscription (config/gies, publiée par l'admin)
+const GIE_AUTRE='AFTU / CAPTRANS';
+async function loadRegGies(){
+  const sel=document.getElementById('authRecvGie');if(!sel)return;
+  const choix=sel.value;
+  let noms=[];
+  try{noms=(await getDoc(doc(db,'config','gies'))).data()?.noms||[];}catch(e){console.warn('[liste GIE]',e);}
+  const opt=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;return o;};
+  sel.replaceChildren(opt('','— Choisir votre GIE —'),...noms.map(n=>opt(n,n)),opt(GIE_AUTRE,'Mon GIE n\'est pas dans la liste'));
+  sel.value=choix;
+}
 async function loadDirecteurList(){
   const sels=[document.getElementById('authDirecteurSelect'),document.getElementById('authChDirecteurSelect'),document.getElementById('authOwnerGIESelect'),document.getElementById('modalRecvGIESelect')].filter(Boolean);
   if(!sels.length)return;
@@ -2139,7 +2161,7 @@ function watchReceiverApproval(uid){
   unsubPending=onSnapshot(doc(db,'users',uid),snap=>{
     if(!snap.exists())return;
     const d=snap.data();
-    if(['receiver','president'].includes(d.role)&&d.status==='approved'){S.uid=uid;S.role=d.role;S.profile=d;loginUI();}
+    if(['receiver','president','directeur'].includes(d.role)&&d.status==='approved'){S.uid=uid;S.role=d.role;S.profile=d;loginUI();}
     else if(S.profile&&S.uid===uid){S.profile={...S.profile,...d};}
   },e=>console.warn('[watchReceiverApproval]',e));
 }
@@ -2150,9 +2172,14 @@ window.doAuth=async()=>{
   loader('Connexion…');
   try{
     if(S.isReg){
-      const name=document.getElementById('authName').value.trim();
+      let name=document.getElementById('authName').value.trim();
+      if(['president','directeur'].includes(S.authRole)){
+        const prenom=document.getElementById('authPrenom').value.trim();
+        if(!name||!prenom){loader('',false);notify('⚠️','Champs','Entrez votre nom et votre prénom.');return;}
+        name=prenom+' '+name;
+      }
       if(!name){loader('',false);notify('⚠️','Champs','Entrez votre nom.');return;}
-      if(document.getElementById('authPass2').value!==pass){loader('',false);notify('⚠️','Erreur','Mots de passe différents.');return;}
+      if(!['president','directeur'].includes(S.authRole)&&document.getElementById('authPass2').value!==pass){loader('',false);notify('⚠️','Erreur','Mots de passe différents.');return;}
       if(S.authRole==='receiver'){
         if(!document.getElementById('authRecvCGU')?.checked){loader('',false);notify('⚠️','CGU','Veuillez accepter les CGU et la politique de confidentialité.');return;}
         if(!document.getElementById('authRecvPhoto')?.files[0]){loader('',false);notify('⚠️','Photo','Ajoutez votre photo (selfie).');return;}
@@ -2161,6 +2188,7 @@ window.doAuth=async()=>{
       }
       if(S.authRole==='receiver'){
         const _g=id=>(document.getElementById(id)?.value||'').trim();
+        if(!_g('authRecvGie')){loader('',false);notify('⚠️','GIE','Choisissez votre GIE dans la liste.');return;}
         if(!_g('authRecvVehicle')){loader('',false);notify('⚠️','Bus','Entrez le numéro de votre bus.');return;}
         if(!_g('authRecvLigne')){loader('',false);notify('⚠️','Ligne','Entrez votre ligne.');return;}
         if(!_g('authRecvTrajet')){loader('',false);notify('⚠️','Trajet','Entrez le trajet (départ → arrivée).');return;}
@@ -2169,7 +2197,7 @@ window.doAuth=async()=>{
       if(!_g('authRecvZone')){loader('',false);notify('⚠️','Dépôt','Entrez votre dépôt.');return;}
       }
       if(S.authRole==='president'&&!document.getElementById('authPresGie').value.trim()){loader('',false);notify('⚠️','GIE','Entrez le nom de votre GIE.');return;}
-      if(!['passenger','receiver','president'].includes(S.authRole)){loader('',false);notify('⚠️','Compte','Ce type de compte n\'est pas disponible.');return;}
+      if(!['passenger','receiver','president','directeur'].includes(S.authRole)){loader('',false);notify('⚠️','Compte','Ce type de compte n\'est pas disponible.');return;}
       const telU=normTel(document.getElementById('authPhone').value);
       if(!/^\d{9,15}$/.test(telU)){loader('',false);notify('⚠️','Téléphone','Entrez un numéro de téléphone valide.');return;}
       if(S.authRole==='passenger'&&!document.getElementById('authAboCGU').checked){loader('',false);notify('⚠️','Conditions','Veuillez accepter les conditions et la politique de confidentialité.');return;}
@@ -2201,6 +2229,8 @@ window.doAuth=async()=>{
         await setDoc(doc(db,'wallets',walletId),{uid,role:'passenger'});
       }else if(S.authRole==='president'){
         await setDoc(doc(db,'users',uid),{walletId:'PR-'+uid.slice(0,6).toUpperCase(),name,email,phone,role:'president',status:'pending',gie:document.getElementById('authPresGie').value.trim(),createdAt:serverTimestamp()});
+      }else if(S.authRole==='directeur'){
+        await setDoc(doc(db,'users',uid),{walletId:'DR-'+uid.slice(0,6).toUpperCase(),name,email,phone,role:'directeur',status:'pending',createdAt:serverTimestamp()});
       }else if(S.authRole==='receiver'){
         const payOpSel=document.getElementById('authRecvPayOp')?.value||'';
         if(!payOpSel){loader('',false);notify('⚠️','Wave / Orange Money','Choisissez votre opérateur, ou « Je n\'ai ni Wave ni Orange Money ».');return;}
@@ -2592,8 +2622,9 @@ function loginUI(){
     document.getElementById('pendingIcon').textContent=icons[p.role]||'⏳';
     document.getElementById('pendingTitle').textContent=titles[p.role]||'En attente';
     document.getElementById('pendingBody').textContent=bodies[p.role]||'En attente de validation.';
+    if(p.role==='directeur'){document.getElementById('pendingBody').textContent='Votre compte directeur doit être validé. Cet écran s\'ouvrira tout seul ensuite.';watchReceiverApproval(S.uid);}
     if(p.role==='president'){document.getElementById('pendingBody').textContent='Votre compte président doit être validé. Cet écran s\'ouvrira tout seul ensuite.';watchReceiverApproval(S.uid);}
-    if(p.role==='receiver'){document.getElementById('pendingBody').innerHTML=`Votre inscription est en cours de validation par AFTU / CAPTRANS.<br><br>Dès qu'elle est validée, cet écran s'ouvre tout seul sur votre espace receveur.`;watchReceiverApproval(S.uid);}
+    if(p.role==='receiver'){document.getElementById('pendingBody').innerHTML=`Votre demande a été envoyée à l'administrateur.<br><br>Dès qu'elle est validée, cet écran s'ouvre tout seul sur votre espace receveur.`;watchReceiverApproval(S.uid);}
     show('screenPending');loader('',false);return;
   }
   if(p.status==='rejected'){document.getElementById('pendingIcon').textContent='❌';document.getElementById('pendingTitle').textContent='Demande refusée';document.getElementById('pendingBody').textContent='Contactez l\'administrateur.';show('screenPending');loader('',false);return;}
@@ -4841,6 +4872,46 @@ async function syncPublicDirecteurs(){
     if(n)await batch.commit();
   }catch(e){console.warn('syncPublicDirecteurs',e);}
 }
+// Liste publique des GIE : uniquement les noms des GIE des présidents approuvés
+// Présidents saisis par l'admin : config/giePresidents (privé). Seuls les noms de GIE vont dans config/gies (public).
+let presSaisis=[];
+const presRef=()=>doc(db,'config','giePresidents');
+async function syncPublicGies(){
+  try{
+    presSaisis=(await getDoc(presRef())).data()?.liste||[];
+    renderPresAdmin();
+    const m=new Map();
+    [...presSaisis,...adminAllUsers.filter(u=>u.role==='president'&&u.status==='approved')].forEach(u=>{const k=cleGIE(u.gie);if(k&&!m.has(k))m.set(k,String(u.gie).trim());});
+    await setDoc(doc(db,'config','gies'),{noms:[...m.values()].sort((a,b)=>a.localeCompare(b))});
+    return true;
+  }catch(e){console.warn('syncPublicGies',e);notify('⚠️','Liste des GIE','La liste des GIE n\'a pas pu être publiée. Vérifiez les règles Firestore.');}
+}
+function renderPresAdmin(){
+  let box=document.getElementById('adminPresGie');
+  if(!box){
+    box=document.createElement('div');box.id='adminPresGie';box.className='admin-user-card';box.style.marginBottom='16px';
+    box.innerHTML='<div style="font-weight:800;margin-bottom:8px;">👤 Présidents de GIE</div><input class="input-field" id="presNom" placeholder="Prénom et nom du président" style="margin-bottom:8px;"/><input class="input-field" id="presGie" placeholder="Nom du GIE" style="margin-bottom:8px;"/><button class="btn btn-full" onclick="admAddPres()">Ajouter</button><div id="presListe"></div>';
+    document.getElementById('adminDashPending').before(box);
+  }
+  document.getElementById('presListe').innerHTML=presSaisis.map((p,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;"><span><b>${_escH(p.nom)}</b> · GIE ${_escH(p.gie)}</span><button class="admin-action-btn" onclick="admDelPres(${i})">Supprimer</button></div>`).join('');
+}
+async function savePres(modifier){
+  const liste=modifier((await getDoc(presRef())).data()?.liste||[]);
+  await setDoc(presRef(),{liste});
+  await syncPublicGies();
+}
+window.admAddPres=async()=>{
+  const n=document.getElementById('presNom'),g=document.getElementById('presGie');
+  const nom=n.value.trim(),gie=g.value.trim();
+  if(!nom||!cleGIE(gie)){notify('⚠️','Champs','Écrivez le nom du président et le nom du GIE.');return;}
+  try{await savePres(l=>[...l,{nom,gie}]);n.value='';g.value='';notify('✅','Ajouté',nom);}
+  catch(e){notify('❌','Erreur',e.message);}
+};
+window.admDelPres=async i=>{
+  const p=presSaisis[i];if(!p||!confirm('Supprimer '+p.nom+' ?'))return;
+  try{await savePres(l=>l.filter(x=>x.nom!==p.nom||x.gie!==p.gie));}
+  catch(e){notify('❌','Erreur',e.message);}
+};
 const WELCOME_BALANCE=0;    // plus de portefeuille : aucun bonus
 // Admin : complète le solde de tous les clients existants à 5 000 FCFA
 window.adminTopUpClients=async()=>{
@@ -4879,6 +4950,7 @@ async function loadAdminDashboard(){
     adminAllUsers=_uDocs.map(d=>({id:d.id,...d.data()}));
     await migrerDocs(adminAllUsers);
     syncPublicDirecteurs();
+    syncPublicGies();
     const total=adminAllUsers.length,passengers=adminAllUsers.filter(u=>u.role==='passenger').length,receivers=adminAllUsers.filter(u=>u.role==='receiver').length,owners=adminAllUsers.filter(u=>u.role==='owner').length,directeurs=adminAllUsers.filter(u=>u.role==='directeur').length,chauffeurs=adminAllUsers.filter(u=>u.role==='chauffeur').length,pending=adminAllUsers.filter(u=>u.status==='pending').length;
     document.getElementById('aStat-total').textContent=total;document.getElementById('aStat-passengers').textContent=passengers;document.getElementById('aStat-receivers').textContent=receivers;document.getElementById('aStat-owners').textContent=owners;document.getElementById('aStat-directeurs').textContent=directeurs;document.getElementById('aStat-chauffeurs').textContent=chauffeurs;document.getElementById('aStat-pending').textContent=pending;
     try{const tc=await getCountFromServer(collection(db,'tickets'));document.getElementById('aStat-tickets').textContent=tc.data().count;}catch(e){document.getElementById('aStat-tickets').textContent='—';}
@@ -4889,7 +4961,7 @@ async function loadAdminDashboard(){
 }
 function dateInscription(u){const d=u.createdAt?.toDate?.();return d?d.toLocaleDateString('fr-FR')+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'—';}
 function renderDashNouveaux(){let box=document.getElementById('adminDashNouveaux');if(!box){box=document.createElement('div');box.id='adminDashNouveaux';box.style.marginBottom='16px';document.getElementById('adminDashPending').before(box);}const t=u=>u.createdAt?.toMillis?.()||0;const list=adminAllUsers.filter(t).sort((a,b)=>t(b)-t(a)).slice(0,20);box.innerHTML='<div style="font-weight:800;margin-bottom:8px;">🆕 Nouveaux inscrits</div>'+(list.map(u=>`<div class="admin-user-card"><div style="font-weight:800;font-size:14px;">${_escH(u.name||'—')}${u.guest?' (invité)':''}</div><div style="font-size:11px;color:#888;">${roleBadge(u.role)} 📅 Inscrit le ${dateInscription(u)}</div></div>`).join('')||'<div style="color:#555;font-size:13px;">Aucun inscrit</div>');}
-function renderDashPending(){renderDashNouveaux();const pendingDirs=adminAllUsers.filter(u=>u.status==='pending'&&['receiver','president'].includes(u.role));const cont=document.getElementById('adminDashPending');if(!pendingDirs.length){cont.innerHTML='<div style="text-align:center;color:#555;padding:16px;font-size:13px;">Aucun receveur en attente ✅</div>';return;}cont.innerHTML=pendingDirs.map(u=>renderAdminUserCard(u,true)).join('');}
+function renderDashPending(){renderDashNouveaux();const pendingDirs=adminAllUsers.filter(u=>u.status==='pending'&&['receiver','president','directeur'].includes(u.role));const cont=document.getElementById('adminDashPending');if(!pendingDirs.length){cont.innerHTML='<div style="text-align:center;color:#555;padding:16px;font-size:13px;">Aucun receveur en attente ✅</div>';return;}cont.innerHTML=pendingDirs.map(u=>renderAdminUserCard(u,true)).join('');}
 function renderAdminUserCard(u,compact=false,selectable=false){
   const date=dateInscription(u);
   const extraInfo=u.role==='president'?`<div style="font-size:11px;color:#0ea5e9;">Président · GIE: ${_escH(u.gie||'—')} · ${_escH(u.phone||'—')}</div>`:u.role==='owner'?`<div style="font-size:11px;color:#888;">GIE: ${u.company||'—'}</div>`:u.role==='receiver'?`<div style="font-size:11px;color:#888;">CNI: ${u.cni||'—'} · ${_escH(u.address||'—')}</div>`:u.role==='chauffeur'?`<div style="font-size:11px;color:#888;">CNI: ${u.cni||'—'} · Bus: ${_escH(u.vehicle||'—')}</div>`:u.role==='directeur'?`<div style="font-size:11px;color:#888;">Org: ${u.org||'—'}</div>`:'';
@@ -4914,13 +4986,14 @@ window.adminAction=async(action,uid,role,name='')=>{
   if(action==='delete'){if(!confirm(`Supprimer définitivement ${name} ?`))return;}
   loader(labels[action]+'…');
   try{
-    if(action==='approve'){await updateDoc(doc(db,'users',uid),{status:'approved'});const c=await getDoc(doc(db,'users',uid));await mailOuverture(c.data());}
+    if(action==='approve'){await updateDoc(doc(db,'users',uid),{status:'approved'});const c=await getDoc(doc(db,'users',uid));await mailOuverture(c.data());role=c.data().role;}
     else if(action==='reject')await updateDoc(doc(db,'users',uid),{status:'rejected'});
     else if(action==='suspend')await updateDoc(doc(db,'users',uid),{status:'suspended'});
     else if(action==='reactivate')await updateDoc(doc(db,'users',uid),{status:'approved'});
     else if(action==='delete'){await deleteDoc(docsRef(uid));await deleteDoc(doc(db,'users',uid));}
     loader('',false);notify({approve:'✅',reject:'❌',suspend:'⚠️',reactivate:'♻️',delete:'🗑️'}[action]||'✅',labels[action],'Effectué.');
     await loadAdminDashboard();
+    if(action==='approve'&&role==='president'&&await syncPublicGies())notify('✅','Liste des GIE','Le GIE du président a été ajouté à la liste.');
   }catch(e){loader('',false);notify('❌','Erreur',e.message);}
 };
 window.openAssignBusAdmin=async(recvUid,recvName)=>{document.getElementById('assignRecvName').textContent='Receveur: '+recvName;document.getElementById('assignRecvUid').value=recvUid;try{const snap=await getDoc(doc(db,'users',recvUid));const d=snap.data();document.getElementById('assignGIE').value=d.gie||'';document.getElementById('assignVehicle').value=d.vehicle||'';document.getElementById('assignLigne').value=d.ligne||'';document.getElementById('assignZone').value=d.zone||'';}catch(e){}openModal('modalAssignBus');};
