@@ -408,10 +408,6 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
       <div style="text-align:center;font-size:12px;color:#6b7280;margin-bottom:2px;">Receveur AFTU / CAPTRANS</div>
       <button class="btn btn-full" style="background:#009A44;color:#fff;border:2px solid #009A44;border-radius:14px;padding:15px 18px;font-size:15px;font-weight:700;letter-spacing:.1px;box-shadow:none;" onclick="goAuth('register','receiver')">Créer un compte receveur</button>
       <button class="btn btn-full" style="background:#fff;color:#0b1a40;border:2px solid #d9e2dc;border-radius:14px;padding:15px 18px;font-size:15px;font-weight:700;letter-spacing:.1px;box-shadow:none;" onclick="goAuth('login','receiver')">Se connecter</button>
-      <div style="text-align:center;"><button style="background:none;border:none;color:#0f3d24;text-decoration:underline;font-weight:700;padding:6px;cursor:pointer;" onclick="goAuth('register','directeur')">Directeur : créer un compte</button></div>
-      <div style="text-align:center;"><button style="background:none;border:none;color:#0f3d24;text-decoration:underline;font-weight:700;padding:6px;cursor:pointer;" onclick="goAuth('login','directeur')">Directeur : se connecter</button></div>
-      <div style="text-align:center;"><button style="background:none;border:none;color:#0f3d24;text-decoration:underline;font-weight:700;padding:6px;cursor:pointer;" onclick="goAuth('register','president')">Président de GIE : créer un compte</button></div>
-      <div style="text-align:center;"><button style="background:none;border:none;color:#0f3d24;text-decoration:underline;font-weight:700;padding:6px;cursor:pointer;" onclick="goAuth('login','president')">Président de GIE : se connecter</button></div>
       <div style="text-align:center;"><button style="background:none;border:none;color:#4b5563;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#FDEF42;text-decoration-thickness:3px;padding:10px;cursor:pointer;font-family:inherit;" onclick="splashView('main')">Retour</button></div>
     </div>
     <div style="display:flex;justify-content:center;gap:14px;margin-top:14px;font-size:11.5px;color:#6b7280;letter-spacing:.2px;">
@@ -449,11 +445,11 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
     <div id="fieldsReceiver" style="display:none;">
       <div style="background:#FF6B0010;border:1px solid #FF6B0033;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#FF6B00;line-height:1.6;">🎫 Receveur AFTU / CAPTRANS : indiquez le bus sur lequel vous travaillez. Votre demande est ensuite envoyée à l'administrateur pour validation.</div>
       
-      <div style="background:#1DA1F218;border:1px solid #1DA1F244;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:12px;color:#9bd4ff;line-height:1.6;">📲 <b>Paiements Wave / Orange Money</b><br/>Les clients paieront en scannant votre QR Wave / Orange Money collé dans le bus (ils ne tapent pas votre numéro). Ce numéro sert à retrouver vos paiements : vérifiez que c'est bien celui de votre compte Wave ou Orange Money.</div>
+      <div style="background:#1DA1F218;border:1px solid #1DA1F244;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:12px;color:#9bd4ff;line-height:1.6;">📲 <b>Paiements Wave / Orange Money</b><br/>Les clients paieront en scannant votre QR Wave / Orange Money collé dans le bus (ils ne tapent pas votre numéro). Votre numéro de téléphone ci-dessus sert de numéro Wave / Orange Money : vérifiez que c'est bien celui de votre compte.</div>
       <div class="input-wrap"><label class="input-label">Opérateur *</label><select class="input-field" id="authRecvPayOp"><option value="">Choisir…</option><option value="wave">🌊 Wave</option><option value="orange">🟠 Orange Money</option><option value="none">Je n'ai ni Wave ni Orange Money</option></select></div>
-      <div class="input-wrap" id="authRecvPayNumWrap"><label class="input-label">Numéro Wave / Orange Money (laissez vide si c'est le même que votre téléphone)</label><input class="input-field" id="authRecvPayNum" type="tel" inputmode="tel" placeholder="ex: 77 123 45 67"/></div>
       <div style="background:#009A4412;border:1px solid #009A4444;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#34d399;line-height:1.6;">🚌 <b>Mon bus AFTU / CAPTRANS</b></div>
-      <div class="input-wrap"><label class="input-label">GIE *</label><select class="input-field" id="authRecvGie"><option value="">Chargement…</option></select></div>
+      <div class="input-wrap"><label class="input-label">GIE *</label><select class="input-field" id="authRecvGie" onchange="document.getElementById('authRecvGieAutreWrap').style.display=this.value==='AFTU / CAPTRANS'?'block':'none'"><option value="">Chargement…</option></select></div>
+      <div class="input-wrap" id="authRecvGieAutreWrap" style="display:none;"><label class="input-label">Écrivez le nom de votre GIE *</label><input class="input-field" id="authRecvGieAutre" type="text" placeholder="ex: DPL" maxlength="60"/></div>
       <div class="input-wrap"><label class="input-label">Numéro du bus (immatriculation) *</label><input class="input-field" id="authRecvVehicle" placeholder="ex: AA80STA" autocapitalize="characters"/></div>
       <div class="input-wrap"><label class="input-label">Ligne *</label><input class="input-field" id="authRecvLigne" placeholder="ex: 23"/></div>
       <div class="input-wrap"><label class="input-label">Trajet (départ → arrivée) *</label><input class="input-field" id="authRecvTrajet" placeholder="ex: Petersen → Guédiawaye"/></div>
@@ -462,8 +458,6 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
         <div class="input-wrap"><label class="input-label">Nom du chauffeur *</label><input class="input-field" id="authChNom" type="text" placeholder="ex: Diop"/></div>
         <div class="input-wrap"><label class="input-label">Numéro du chauffeur *</label><input class="input-field" id="authChTel" type="tel" placeholder="77 123 45 67"/></div>
         <div class="input-wrap"><label class="input-label">Photo (selfie) *</label><input class="input-field" id="authRecvPhoto" type="file" accept="image/*"/></div>
-      <div class="input-wrap"><label class="input-label">Pièce d'identité (CNI) — Recto *</label><input class="input-field" id="authRecvIdDocRecto" type="file" accept="image/*,.pdf"/></div>
-      <div class="input-wrap"><label class="input-label">Pièce d'identité (CNI) — Verso *</label><input class="input-field" id="authRecvIdDocVerso" type="file" accept="image/*,.pdf"/></div>
       <div class="input-wrap"><label class="input-label">CV (optionnel)</label><input class="input-field" id="authRecvCV" type="file" accept="image/*,.pdf"/></div>
       <div style="background:#009A4412;border:1px solid #009A4444;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#34d399;line-height:1.6;">✅ Aucun frais d'inscription n'est demandé.</div>
       <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;">
@@ -622,7 +616,7 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
           <button class="btn btn-secondary btn-full" style="margin-top:10px;font-size:13px;" onclick="recvMarkStop()">📍 Marquer cet arrêt (je suis ici)</button>
         </div>
         <div id="recvAssignCard" style="display:none;background:linear-gradient(135deg,#009A4418,#0ea5e910);border:1.5px solid #009A4455;border-radius:16px;padding:14px 16px;margin-bottom:16px;"><div style="font-size:11px;color:#34d399;font-weight:900;letter-spacing:1.5px;margin-bottom:6px;">✅ MON BUS · DAKAR DEM DIKK</div><div id="recvAssignBody"></div></div>
-        <button onclick="openMyDocs()" style="width:100%;background:#0ea5e918;border:1.5px solid #0ea5e966;border-radius:14px;padding:14px;color:#7dd3fc;font-weight:900;font-size:14px;font-family:'Space Grotesk',sans-serif;cursor:pointer;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px;"><span style="font-size:20px;">📎</span> Mes documents (photo, CNI, CV)</button>
+        <button onclick="openMyDocs()" style="width:100%;background:#0ea5e918;border:1.5px solid #0ea5e966;border-radius:14px;padding:14px;color:#7dd3fc;font-weight:900;font-size:14px;font-family:'Space Grotesk',sans-serif;cursor:pointer;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px;"><span style="font-size:20px;">📎</span> Mes documents (photo, CV)</button>
         <div id="recvAutoPayCard" style="display:none;background:linear-gradient(135deg,#1DA1F214,#7c3aed10);border:1.5px solid #1DA1F244;border-radius:16px;padding:14px 16px;margin-bottom:16px;">
           <div style="font-weight:800;font-size:14px;margin-bottom:6px;">⚡ Détection automatique des paiements</div>
           <div id="tpAutoStatus" style="font-size:12px;color:#9bc;line-height:1.6;margin-bottom:10px;"></div>
@@ -1474,7 +1468,7 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
       <p style="margin:0 0 0 12px">• Nom et prénom.</p>
       <p style="margin:0 0 0 12px">• Numéro de téléphone.</p>
       <p style="margin:0 0 0 12px">• Identifiants du compte.</p>
-      <p style="margin:0 0 0 12px">• Photo (selfie), pièce d’identité (CNI recto et verso) et, facultativement, CV.</p>
+      <p style="margin:0 0 0 12px">• Photo (selfie) et, facultativement, CV.</p>
       <p style="margin:0 0 0 12px">• Position géographique pendant l’utilisation des fonctions de suivi.</p>
       <p style="margin:0 0 0 12px">• Informations relatives aux voyages enregistrés.</p>
       <p style="margin:0 0 0 12px">• Nombre de billets enregistrés.</p>
@@ -1606,7 +1600,7 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
       <p><b>Un seul compte par personne.</b> Il est interdit de s'inscrire plusieurs fois. Un numéro de téléphone ne peut servir qu'à un seul compte. Les comptes en double ou créés avec de fausses informations peuvent être suspendus.</p>
       <p><b>Abonnement client.</b> Il n’y a pas de mois gratuit. Dès que le service d’abonnement est activé, l'abonnement coûte 100 FCFA par mois, à envoyer par Wave ou Orange Money au 77 860 35 51. Un nouveau compte s’ouvre après le paiement. Pour les comptes existants, un rappel apparaît le 5, un avertissement le 7, et le compte est mis en attente à partir du 10 s'il n'est pas réglé. Il est rouvert après vérification du paiement. Un mois impayé reste dû.</p>
       <p><b>Données des clients.</b> Le nom, l'e-mail, le téléphone et les paiements d'abonnement sont enregistrés pour gérer le compte. Le numéro de téléphone sert à empêcher les doubles comptes.</p>
-      <p>Les données collectées (nom, contact, photo, pièce d'identité, et le cas échéant CV) sont utilisées uniquement pour vérifier votre identité et enregistrer votre compte de receveur AFTU / CAPTRANS. Elles ne sont pas partagées avec des tiers en dehors de ce cadre.</p>
+      <p>Les données collectées (nom, contact, photo, et le cas échéant CV) sont utilisées uniquement pour vérifier votre identité et enregistrer votre compte de receveur AFTU / CAPTRANS. Elles ne sont pas partagées avec des tiers en dehors de ce cadre.</p>
       <p>Vous pouvez demander la suppression de vos documents à AFTU / CAPTRANS ou à l'administrateur de la plateforme.</p>
     </div>
   </div>
@@ -2055,8 +2049,7 @@ window.setRole=async(r)=>{
    document.getElementById('fieldPass2').style.display=S.isReg&&!pr?'block':'none';
    document.querySelector('#fieldName label').textContent=pr?'Nom *':'Nom complet *';
    document.getElementById('authName').placeholder=pr?'ex: Diop':'Moussa Diallo';
-   document.querySelector('#fieldPhone label').textContent=pr?(r==='president'?'Numéro du GIE *':'Numéro de téléphone *'):'Numéro où vous joindre *';}
-  {const po=document.getElementById('authRecvPayOp');if(po&&!po._wired){po._wired=true;po.addEventListener('change',()=>{const w=document.getElementById('authRecvPayNumWrap');if(w)w.style.display=po.value==='none'?'none':'block';});}}
+   document.querySelector('#fieldPhone label').textContent=pr?(r==='president'?'Numéro du GIE *':'Numéro de téléphone *'):(r==='receiver'?'Numéro (Wave / Orange Money) *':'Numéro où vous joindre *');}
 };
 // Liste des GIE proposés au receveur à l'inscription (config/gies, publiée par l'admin)
 const GIE_AUTRE='AFTU / CAPTRANS';
@@ -2068,6 +2061,7 @@ async function loadRegGies(){
   const opt=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;return o;};
   sel.replaceChildren(opt('','— Choisir votre GIE —'),...noms.map(n=>opt(n,n)),opt(GIE_AUTRE,'Mon GIE n\'est pas dans la liste'));
   sel.value=choix;
+  sel.onchange?.call(sel);
 }
 async function loadDirecteurList(){
   const sels=[document.getElementById('authDirecteurSelect'),document.getElementById('authChDirecteurSelect'),document.getElementById('authOwnerGIESelect'),document.getElementById('modalRecvGIESelect')].filter(Boolean);
@@ -2183,12 +2177,11 @@ window.doAuth=async()=>{
       if(S.authRole==='receiver'){
         if(!document.getElementById('authRecvCGU')?.checked){loader('',false);notify('⚠️','CGU','Veuillez accepter les CGU et la politique de confidentialité.');return;}
         if(!document.getElementById('authRecvPhoto')?.files[0]){loader('',false);notify('⚠️','Photo','Ajoutez votre photo (selfie).');return;}
-        if(!document.getElementById('authRecvIdDocRecto')?.files[0]){loader('',false);notify('⚠️','Pièce d\'identité','Ajoutez la photo recto de votre pièce d\'identité.');return;}
-        if(!document.getElementById('authRecvIdDocVerso')?.files[0]){loader('',false);notify('⚠️','Pièce d\'identité','Ajoutez la photo verso de votre pièce d\'identité.');return;}
       }
       if(S.authRole==='receiver'){
         const _g=id=>(document.getElementById(id)?.value||'').trim();
         if(!_g('authRecvGie')){loader('',false);notify('⚠️','GIE','Choisissez votre GIE dans la liste.');return;}
+        if(_g('authRecvGie')===GIE_AUTRE&&!document.getElementById('authRecvGieAutre').value.trim()){loader('',false);notify('⚠️','GIE','Écrivez le nom de votre GIE.');return;}
         if(!_g('authRecvVehicle')){loader('',false);notify('⚠️','Bus','Entrez le numéro de votre bus.');return;}
         if(!_g('authRecvLigne')){loader('',false);notify('⚠️','Ligne','Entrez votre ligne.');return;}
         if(!_g('authRecvTrajet')){loader('',false);notify('⚠️','Trajet','Entrez le trajet (départ → arrivée).');return;}
@@ -2234,14 +2227,13 @@ window.doAuth=async()=>{
       }else if(S.authRole==='receiver'){
         const payOpSel=document.getElementById('authRecvPayOp')?.value||'';
         if(!payOpSel){loader('',false);notify('⚠️','Wave / Orange Money','Choisissez votre opérateur, ou « Je n\'ai ni Wave ni Orange Money ».');return;}
-        const payNumRaw=(document.getElementById('authRecvPayNum')?.value||'').replace(/\s+/g,'');
-        const payNum=payOpSel==='none'?'':(payNumRaw||phone.replace(/\s+/g,''));
+        const payNum=payOpSel==='none'?'':phone.replace(/[\s.-]/g,'');
         if(payOpSel!=='none'&&!/^\+?\d{9,15}$/.test(payNum)){loader('',false);notify('⚠️','Numéro','Entrez un numéro Wave / Orange Money valide (ex : 77 123 45 67).');return;}
         loader('Préparation des documents…');
         const docUrls={};
         try{
           const failed=[];
-          const specs=[['photoUrl','Photo','authRecvPhoto'],['idDocRectoUrl','CNI recto','authRecvIdDocRecto'],['idDocVersoUrl','CNI verso','authRecvIdDocVerso'],['cvUrl','CV','authRecvCV']];
+          const specs=[['photoUrl','Photo','authRecvPhoto'],['cvUrl','CV','authRecvCV']];
           for(const [key,label,inputId] of specs){
             const f=document.getElementById(inputId)?.files[0];if(!f)continue;
             try{docUrls[key]=await fileToStoredDoc(f,key==='cvUrl'?2:1);}
@@ -2252,7 +2244,7 @@ window.doAuth=async()=>{
         loader('Finalisation…');
         const walletId='RV-'+uid.slice(0,6).toUpperCase();
         const _g2=id=>(document.getElementById(id)?.value||'').trim();
-        const busInfo={gie:_g2('authRecvGie').trim()||'AFTU / CAPTRANS',vehicle:_g2('authRecvVehicle').toUpperCase().replace(/\s+/g,''),ligne:_g2('authRecvLigne'),trajet:_g2('authRecvTrajet'),section:1,zone:_g2('authRecvZone'),chauffeurPrenom:_g2('authChPrenom'),chauffeurNom:_g2('authChNom'),chauffeurPhone:_g2('authChTel')};
+        const busInfo={gie:(_g2('authRecvGie')===GIE_AUTRE?_g2('authRecvGieAutre'):_g2('authRecvGie')).trim()||GIE_AUTRE,vehicle:_g2('authRecvVehicle').toUpperCase().replace(/\s+/g,''),ligne:_g2('authRecvLigne'),trajet:_g2('authRecvTrajet'),section:1,zone:_g2('authRecvZone'),chauffeurPrenom:_g2('authChPrenom'),chauffeurNom:_g2('authChNom'),chauffeurPhone:_g2('authChTel')};
         const recvDoc={walletId,name,email,phone,role:'receiver',status:'pending',directeurUid:'',...(payNum?{payNumber:payNum,payOp:payOpSel}:{}),...busInfo,today:0,count:0,balance:0,linkedOwnerUids:[],pendingOwnerUids:[],approvedOwnerUids:[],createdAt:serverTimestamp()};
         try{await setDoc(doc(db,'users',uid),recvDoc);}
         catch(eAct){
@@ -3651,8 +3643,8 @@ async function loadDirFullDashboard(){
     else{recvPerfCont.innerHTML=receivers.map(r=>{const initials=(r.name||'??').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();const badge=r.status==='approved'?'<span class="dir-badge dir-badge-ok">Actif</span>':r.status==='suspended'?'<span class="dir-badge dir-badge-err">Suspendu</span>':'<span class="dir-badge dir-badge-pend">En attente</span>';return`<div class="dir-recv-row"><div class="dir-recv-avatar">${initials}</div><div style="flex:1;"><div style="font-weight:800;font-size:13px;color:#e2e8f0;">${_escH(r.name||'—')}</div><div style="font-size:11px;color:#555;">${_escH(r.vehicle||'—')} · ${_escH(r.ligne||'—')}</div></div><div style="text-align:right;">${badge}<div style="font-size:12px;color:#FDEF42;font-weight:800;margin-top:3px;">${fmt(r.today||0)} F/j</div><div style="display:flex;gap:4px;margin-top:4px;justify-content:flex-end;">${r.status==='approved'?`<button class="admin-action-btn btn-suspend" style="padding:4px 8px;font-size:10px;" onclick="dirSuspendUser('${r.id}')">Susp.</button>`:''} ${r.status==='suspended'?`<button class="admin-action-btn btn-approve" style="padding:4px 8px;font-size:10px;" onclick="dirReactivateUser('${r.id}')">Réact.</button>`:''}<button class="admin-action-btn btn-info" style="padding:4px 8px;font-size:10px;" onclick="openAssignBusDir('${r.id}','${_escA(r.name||'')}')">Bus</button></div></div></div>`;}).join('');}
     const cont=document.getElementById('dirPendingList');
     let html='';
-    pendingRecv.forEach(r=>{html+=`<div class="dir-demand-card"><div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;"><div style="font-size:26px;">🎫</div><div style="flex:1;"><div style="font-weight:900;font-size:14px;color:#e2e8f0;">${_escH(r.name||'—')}</div><div style="font-size:11px;color:#888;">${_escH(r.email||'—')}</div><div style="font-size:11px;color:#888;">CNI: ${r.cni||'—'} · ${_escH(r.address||'—')}</div></div><span class="dir-badge dir-badge-pend">En attente</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="admin-action-btn btn-approve" onclick="dirApproveReceiver('${r.id}','${_escA(r.name||'')}')">✅ Approuver + Bus</button><button class="admin-action-btn btn-reject" onclick="dirRejectUser('${r.id}','receiver')">❌ Refuser</button></div></div>`;});
-    pendingCh.forEach(c=>{html+=`<div class="dir-demand-card"><div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;"><div style="font-size:26px;">👨‍✈️</div><div style="flex:1;"><div style="font-weight:900;font-size:14px;color:#e2e8f0;">${_escH(c.name||'—')}</div><div style="font-size:11px;color:#888;">${_escH(c.email||'—')}</div><div style="font-size:11px;color:#888;">CNI: ${c.cni||'—'} · ${_escH(c.address||'—')}</div></div><span class="dir-badge dir-badge-pend">Chauffeur</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="admin-action-btn btn-approve" onclick="dirApproveChauffeur('${c.id}','${(c.name||'').replace(/'/g,'')}')">✅ Approuver + Assigner</button><button class="admin-action-btn btn-reject" onclick="dirRejectUser('${c.id}','chauffeur')">❌ Refuser</button></div></div>`;});
+    pendingRecv.forEach(r=>{html+=`<div class="dir-demand-card"><div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;"><div style="font-size:26px;">🎫</div><div style="flex:1;"><div style="font-weight:900;font-size:14px;color:#e2e8f0;">${_escH(r.name||'—')}</div><div style="font-size:11px;color:#888;">${_escH(r.email||'—')}</div><div style="font-size:11px;color:#888;">${_escH(r.address||'—')}</div></div><span class="dir-badge dir-badge-pend">En attente</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="admin-action-btn btn-approve" onclick="dirApproveReceiver('${r.id}','${_escA(r.name||'')}')">✅ Approuver + Bus</button><button class="admin-action-btn btn-reject" onclick="dirRejectUser('${r.id}','receiver')">❌ Refuser</button></div></div>`;});
+    pendingCh.forEach(c=>{html+=`<div class="dir-demand-card"><div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;"><div style="font-size:26px;">👨‍✈️</div><div style="flex:1;"><div style="font-weight:900;font-size:14px;color:#e2e8f0;">${_escH(c.name||'—')}</div><div style="font-size:11px;color:#888;">${_escH(c.email||'—')}</div><div style="font-size:11px;color:#888;">${_escH(c.address||'—')}</div></div><span class="dir-badge dir-badge-pend">Chauffeur</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="admin-action-btn btn-approve" onclick="dirApproveChauffeur('${c.id}','${(c.name||'').replace(/'/g,'')}')">✅ Approuver + Assigner</button><button class="admin-action-btn btn-reject" onclick="dirRejectUser('${c.id}','chauffeur')">❌ Refuser</button></div></div>`;});
     ownerReqs.forEach(n=>{html+=`<div class="dir-demand-card"><div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;"><div style="font-size:26px;">🚌</div><div style="flex:1;"><div style="font-weight:900;font-size:14px;color:#e2e8f0;">${_escH(n.ownerName||'—')}</div><div style="font-size:11px;color:#888;">${n.ownerEmail||'—'} · GIE: ${n.company||'—'}</div></div><span class="dir-badge dir-badge-pend">Proprio</span></div><div style="display:flex;gap:8px;"><button class="admin-action-btn btn-approve" onclick="dirApproveOwner('${n.ownerUid}','${n.notifId}','${(n.ownerName||'').replace(/'/g,'')}')">✅ Approuver</button><button class="admin-action-btn btn-reject" onclick="dirRejectOwner('${n.ownerUid}','${n.notifId}')">❌ Refuser</button></div></div>`;});
     if(!html)html='<div style="text-align:center;color:#555;padding:24px;font-size:13px;">✅ Aucune demande en attente.</div>';
     cont.innerHTML=html;
@@ -3879,7 +3871,7 @@ window.adminVoirDocs=async(uid)=>{
 window.openMyDocs=async()=>{
   try{const snap=await getDoc(docsRef(S.uid));if(snap.exists())Object.assign(S.profile,snap.data());}catch(e){console.warn('[mes documents]',e);}
   document.getElementById('myDocsEl')?.remove();
-  const rows=[['photoUrl','Photo (selfie)'],['idDocRectoUrl','CNI recto'],['idDocVersoUrl','CNI verso'],['cvUrl','CV (optionnel)']];
+  const rows=[['photoUrl','Photo (selfie)'],['cvUrl','CV (optionnel)']];
   const div=document.createElement('div');div.id='myDocsEl';
   div.style.cssText='position:fixed;inset:0;z-index:700;background:#000000cc;display:flex;align-items:flex-end;justify-content:center;';
   div.innerHTML=`<div style="background:#0c1f12;border-radius:24px 24px 0 0;width:100%;max-width:430px;max-height:92vh;overflow-y:auto;padding:20px 22px 30px;border:1px solid #009A4422;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><div style="font-weight:900;font-size:18px;">📎 Mes documents</div><button onclick="document.getElementById('myDocsEl').remove()" style="background:#ffffff15;border:none;border-radius:10px;padding:8px 12px;color:#aaa;cursor:pointer;">✕</button></div><div style="font-size:12px;color:#aaa;margin-bottom:14px;line-height:1.6;">Choisissez seulement ceux à envoyer ou remplacer. Photos réduites automatiquement ; les PDF lourds (CV) sont convertis en image automatiquement.</div>`+rows.map(([k,l])=>`<div class="input-wrap"><label class="input-label">${l} ${S.profile?.[k]?'<span style="color:#34d399;">✅ déjà envoyé</span>':''}</label><input class="input-field" id="md_${k}" type="file" accept="image/*,.pdf"/></div>`).join('')+`<button id="myDocsSave" class="btn btn-primary btn-full" onclick="saveMyDocs()">📤 Envoyer</button></div>`;
@@ -3913,7 +3905,7 @@ window.viewDoc=async(url,label)=>{
   document.body.appendChild(ov);
 };
 function _docGallery(r){
-  const items=[['photoUrl','🪪','Photo'],['idDocRectoUrl','🆔','CNI recto'],['idDocVersoUrl','🆔','CNI verso'],['cvUrl','📄','CV']];
+  const items=[['photoUrl','🪪','Photo'],['cvUrl','📄','CV']];
   const none=!items.some(([k])=>r[k]);
   const errLine=none?`<div style="background:#FF6B0015;border:1px solid #FF6B0044;border-radius:10px;padding:9px 12px;font-size:12px;color:#FFB97A;line-height:1.5;">⚠️ ${r._docErr||'Aucun document envoyé. Le receveur doit les envoyer depuis « Mes documents » sur son accueil.'}</div>`:'';
   return `<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">${errLine}`+items.map(([k,ic,lb])=>{
@@ -4003,7 +3995,6 @@ window.openDirReceiverDetail=async(receiverUid,backOwnerUid)=>{
       </div>
       <div style="background:#0f2016;border-radius:14px;padding:14px;margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;">
         ${_dirDetailField('Téléphone',r.phone||'—')}
-        ${_dirDetailField('CNI',r.cni||'—')}
         ${_dirDetailField('Adresse',r.address||'—')}
         ${_dirDetailField('Wallet',r.walletId||'—')}
         ${_dirDetailField('Solde',fmt(r.balance||0)+' F')}
@@ -4018,8 +4009,6 @@ window.openDirReceiverDetail=async(receiverUid,backOwnerUid)=>{
         ${_dirDocChip(r.cvUrl,'📄','CV')}
         
         ${_dirDocChip(r.photoUrl,'🪪','Photo')}
-        ${_dirDocChip(r.idDocRectoUrl,'🆔','CNI recto')}
-        ${_dirDocChip(r.idDocVersoUrl,'🆔','CNI verso')}
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="admin-action-btn btn-info" onclick="openAssignBusDir('${receiverUid}','${_escA(r.name||'')}');closeModal('modalDirReceiverDetail')">🚌 ${r.gie?'Modifier Bus':'Assigner Bus'}</button>
@@ -4037,7 +4026,7 @@ async function loadDirReceivers(){
   try{
     const snap=await getDocs(query(collection(db,'users'),where('role','==','receiver'),where('directeurUid','==',S.uid)));
     if(snap.empty){cont.innerHTML='<div style="text-align:center;color:#555;padding:30px;font-size:13px;">Aucun receveur.</div>';return;}
-    cont.innerHTML=snap.docs.map(d=>{const u={id:d.id,...d.data()};const initials=(u.name||'??').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();const linkedCount=(u.linkedOwnerUids||[]).length;const approvedByOwner=!!u.approvedOwnerUid;const isActive=u.status==='approved';let candStatusLabel,candStatusColor;if(isActive&&approvedByOwner){candStatusLabel='✅ Approuvé par propriétaire';candStatusColor='#34d399';}else if(isActive&&!approvedByOwner){candStatusLabel='✅ Activé par le Directeur';candStatusColor='#34d399';}else if(!isActive&&(u.pendingOwnerUids||[]).length){candStatusLabel='📥 Candidature en attente';candStatusColor='#FF6B00';}else{candStatusLabel='⏳ En attente d\'approbation';candStatusColor='#FF6B00';}return`<div class="dir-card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><div class="dir-recv-avatar">${initials}</div><div style="flex:1;min-width:0;"><div style="font-weight:800;color:#e2e8f0;">${_escH(u.name||'—')}</div><div style="font-size:11px;color:#888;">${_escH(u.email||'—')} · ${_escH(u.phone||'—')}</div><div style="font-size:11px;color:#888;">🪪 ${u.cni||'—'} · 📍 ${_escH(u.address||'—')}</div>${u.gie?`<div style="font-size:11px;color:#0ea5e9;margin-top:2px;">🚌 ${_escH(u.gie)} · ${_escH(u.vehicle)} · Ligne ${_escH(u.ligne)} · Zone ${_escH(u.zone||'—')}</div><div style="font-size:11px;color:#7dd3fc;">🛣️ ${u.trajet||'—'} · Section ${u.section||'—'} · ${fmt(u.prix||0)} F</div>`:'<div style="font-size:11px;color:#FF6B00;">⚠️ Aucun bus assigné</div>'}<div style="font-size:11px;color:${candStatusColor};margin-top:2px;">${candStatusLabel} · 🔗 ${linkedCount} proprio${linkedCount>1?'s':''}</div><div style="font-size:11px;color:#888;margin-top:2px;">💳 ${_escH(u.walletId||'—')} · Recettes jour: <strong style="color:#34d399;">${fmt(u.today||0)} F</strong> · Solde: <strong style="color:#FDEF42;">${fmt(u.balance||0)} F</strong></div></div><div>${statusBadge(u.status)}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="admin-action-btn btn-info" onclick="openAssignBusDir('${u.id}','${_escA(u.name||'')}')">🚌 ${u.gie?'Modifier Bus':'Assigner Bus'}</button>${u.status==='approved'?`<button class="admin-action-btn btn-suspend" onclick="dirSuspendUser('${u.id}')">⚠️ Suspendre</button>`:''} ${u.status==='suspended'?`<button class="admin-action-btn btn-approve" onclick="dirReactivateUser('${u.id}')">♻️ Réactiver</button>`:''}</div></div>`;}).join('');
+    cont.innerHTML=snap.docs.map(d=>{const u={id:d.id,...d.data()};const initials=(u.name||'??').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();const linkedCount=(u.linkedOwnerUids||[]).length;const approvedByOwner=!!u.approvedOwnerUid;const isActive=u.status==='approved';let candStatusLabel,candStatusColor;if(isActive&&approvedByOwner){candStatusLabel='✅ Approuvé par propriétaire';candStatusColor='#34d399';}else if(isActive&&!approvedByOwner){candStatusLabel='✅ Activé par le Directeur';candStatusColor='#34d399';}else if(!isActive&&(u.pendingOwnerUids||[]).length){candStatusLabel='📥 Candidature en attente';candStatusColor='#FF6B00';}else{candStatusLabel='⏳ En attente d\'approbation';candStatusColor='#FF6B00';}return`<div class="dir-card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><div class="dir-recv-avatar">${initials}</div><div style="flex:1;min-width:0;"><div style="font-weight:800;color:#e2e8f0;">${_escH(u.name||'—')}</div><div style="font-size:11px;color:#888;">${_escH(u.email||'—')} · ${_escH(u.phone||'—')}</div><div style="font-size:11px;color:#888;">📍 ${_escH(u.address||'—')}</div>${u.gie?`<div style="font-size:11px;color:#0ea5e9;margin-top:2px;">🚌 ${_escH(u.gie)} · ${_escH(u.vehicle)} · Ligne ${_escH(u.ligne)} · Zone ${_escH(u.zone||'—')}</div><div style="font-size:11px;color:#7dd3fc;">🛣️ ${u.trajet||'—'} · Section ${u.section||'—'} · ${fmt(u.prix||0)} F</div>`:'<div style="font-size:11px;color:#FF6B00;">⚠️ Aucun bus assigné</div>'}<div style="font-size:11px;color:${candStatusColor};margin-top:2px;">${candStatusLabel} · 🔗 ${linkedCount} proprio${linkedCount>1?'s':''}</div><div style="font-size:11px;color:#888;margin-top:2px;">💳 ${_escH(u.walletId||'—')} · Recettes jour: <strong style="color:#34d399;">${fmt(u.today||0)} F</strong> · Solde: <strong style="color:#FDEF42;">${fmt(u.balance||0)} F</strong></div></div><div>${statusBadge(u.status)}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="admin-action-btn btn-info" onclick="openAssignBusDir('${u.id}','${_escA(u.name||'')}')">🚌 ${u.gie?'Modifier Bus':'Assigner Bus'}</button>${u.status==='approved'?`<button class="admin-action-btn btn-suspend" onclick="dirSuspendUser('${u.id}')">⚠️ Suspendre</button>`:''} ${u.status==='suspended'?`<button class="admin-action-btn btn-approve" onclick="dirReactivateUser('${u.id}')">♻️ Réactiver</button>`:''}</div></div>`;}).join('');
   }catch(e){cont.innerHTML='<div style="color:#DF0024;padding:16px;">Erreur chargement receveurs.</div>';}
 }
 
@@ -4964,7 +4953,7 @@ function renderDashNouveaux(){let box=document.getElementById('adminDashNouveaux
 function renderDashPending(){renderDashNouveaux();const pendingDirs=adminAllUsers.filter(u=>u.status==='pending'&&['receiver','president','directeur'].includes(u.role));const cont=document.getElementById('adminDashPending');if(!pendingDirs.length){cont.innerHTML='<div style="text-align:center;color:#555;padding:16px;font-size:13px;">Aucun receveur en attente ✅</div>';return;}cont.innerHTML=pendingDirs.map(u=>renderAdminUserCard(u,true)).join('');}
 function renderAdminUserCard(u,compact=false,selectable=false){
   const date=dateInscription(u);
-  const extraInfo=u.role==='president'?`<div style="font-size:11px;color:#0ea5e9;">Président · GIE: ${_escH(u.gie||'—')} · ${_escH(u.phone||'—')}</div>`:u.role==='owner'?`<div style="font-size:11px;color:#888;">GIE: ${u.company||'—'}</div>`:u.role==='receiver'?`<div style="font-size:11px;color:#888;">CNI: ${u.cni||'—'} · ${_escH(u.address||'—')}</div>`:u.role==='chauffeur'?`<div style="font-size:11px;color:#888;">CNI: ${u.cni||'—'} · Bus: ${_escH(u.vehicle||'—')}</div>`:u.role==='directeur'?`<div style="font-size:11px;color:#888;">Org: ${u.org||'—'}</div>`:'';
+  const extraInfo=u.role==='president'?`<div style="font-size:11px;color:#0ea5e9;">Président · GIE: ${_escH(u.gie||'—')} · ${_escH(u.phone||'—')}</div>`:u.role==='owner'?`<div style="font-size:11px;color:#888;">GIE: ${u.company||'—'}</div>`:u.role==='receiver'?`<div style="font-size:11px;color:#888;">${_escH(u.address||'—')}</div>`:u.role==='chauffeur'?`<div style="font-size:11px;color:#888;">Bus: ${_escH(u.vehicle||'—')}</div>`:u.role==='directeur'?`<div style="font-size:11px;color:#888;">Org: ${u.org||'—'}</div>`:'';
   const busInfo=(u.role==='receiver'||u.role==='chauffeur')&&u.gie?`<div style="font-size:11px;color:#009A44;margin-top:2px;">🚌 ${_escH(u.gie)} · ${_escH(u.vehicle)} · Ligne ${_escH(u.ligne)}</div>`:'';
   const linkedInfo=u.role==='receiver'&&(u.linkedOwnerUids||[]).length?`<div style="font-size:11px;color:#FF6B00;margin-top:2px;">🔗 ${(u.linkedOwnerUids||[]).length} propriétaire(s) lié(s)</div>`:'';
   const actions=buildAdminActions(u);
@@ -6414,7 +6403,7 @@ window.openMobileSale=()=>{
   const div=document.createElement('div');div.id='mobPanelEl';
   div.style.cssText='position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:600;padding:20px;background:#0c1f12;border-radius:24px 24px 0 0;border:1px solid #1DA1F244;animation:slideUp .3s ease;max-height:92vh;overflow-y:auto;';
   div.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><div style="font-weight:900;font-size:17px;">📲 Wave / Orange Money</div><button onclick="document.getElementById('mobPanelEl').remove()" style="background:none;border:none;color:#888;font-size:22px;cursor:pointer;">✕</button></div>
-  <div class="input-wrap"><label class="input-label">Mon numéro qui reçoit les paiements</label><input id="mobNum" class="input-field" type="tel" inputmode="tel" placeholder="Ex: 77 123 45 67" value="${_escH(p.payNumber||p.phone||'')}"/></div>
+  <input type="hidden" id="mobNum" value="${_escH(p.phone||p.payNumber||'')}"/>
   <div style="display:flex;gap:8px;margin-bottom:12px;"><button id="mobOpWave" onclick="mobSetOp('wave')" class="btn btn-full" style="flex:1;">🌊 Wave</button><button id="mobOpOrange" onclick="mobSetOp('orange')" class="btn btn-full" style="flex:1;">🟠 Orange Money</button></div>
   <div class="input-wrap"><label class="input-label">QR du client (facultatif — pour qu'il voie son ticket dans l'app)</label><div style="display:flex;gap:8px;"><input id="mobPax" class="input-field" type="text" placeholder="Ex: TP-A1B2C3" autocapitalize="characters" style="flex:1;" oninput="document.getElementById('mobPaxInfo').style.display='none'"/><button type="button" onclick="document.getElementById('mobPanelEl').style.display='none';openCamera('mobpax')" class="btn btn-secondary" style="white-space:nowrap;">📷 Scanner</button></div><div id="mobPaxInfo" style="display:none;font-size:12px;color:#34d399;margin-top:6px;font-weight:700;"></div></div>
   <div class="input-wrap"><label class="input-label">Destination</label><input id="mobDest" class="input-field" type="text" placeholder="Ex: Liberté 6…"/></div>
@@ -7596,7 +7585,7 @@ const dsList=()=>{document.getElementById('dsDrivers').innerHTML=dsDrv.map(c=>ds
 window.dsBack=dsList;
 window.dsOpen=id=>{
   const c=dsDrv.find(x=>x.id===id);
-  const info=u=>['phone','email','cni','address','vehicle','ligne','status'].map((k,i)=>`<div style="font-size:13px;margin-top:4px;">${['Téléphone','E-mail','CNI','Adresse','Bus','Ligne','Statut'][i]} : <b>${_escH(String(u[k]||'—'))}</b></div>`).join('');
+  const info=u=>['phone','email','address','vehicle','ligne','status'].map((k,i)=>`<div style="font-size:13px;margin-top:4px;">${['Téléphone','E-mail','Adresse','Bus','Ligne','Statut'][i]} : <b>${_escH(String(u[k]||'—'))}</b></div>`).join('');
   const rs=dsRecv.filter(r=>[r.chauffeurUid,r.ownerUid,r.approvedOwnerUid,'r_'+r.id].includes(id));
   document.getElementById('dsDrivers').innerHTML=`<button class="btn btn-secondary" onclick="dsBack()" style="margin-bottom:12px;">← Chauffeurs</button><div class="dir-card" style="margin-bottom:12px;"><b>👨‍✈️ Chauffeur : ${_escH(c.name||'—')}</b>${info(c)}${dsContact(c)}</div>`+(rs.map(r=>`<div class="dir-card" style="margin-bottom:12px;"><b>🎫 Receveur : ${_escH(r.name||'—')}</b> ${dsLive(r.id)?'🟢':'⚪'}${info(r)}${dsContact(r)}</div>`).join('')||'Aucun receveur lié à ce chauffeur.');
 };
