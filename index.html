@@ -6443,7 +6443,7 @@ function clearCachedActiveTicket(){try{localStorage.removeItem(_tkActiveKey());}
 function renderPassTicketsList(tickets,offline){const cont=document.getElementById('passTicketsContainer');if(!tickets.length){cont.innerHTML='<div style="text-align:center;padding:48px 20px;"><div style="font-size:56px;opacity:.4;margin-bottom:16px;">🎫</div><div style="color:#555;font-weight:800;">Aucun ticket</div><button class="btn btn-purple" style="margin-top:16px;" onclick="openTicketFlow()">🎫 Acheter un ticket</button></div>';return;}const banner=offline?'<div style="background:#FF6B0015;border:1px solid #FF6B0044;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#FFB97A;">📴 Mode hors-ligne · tickets enregistrés localement</div>':'';cont.innerHTML=banner+tickets.map(t=>`<div onclick='showTicketData(${JSON.stringify(t).replace(/'/g,"&#39;")})' style="cursor:pointer;margin-bottom:14px;"><div class="ticket-thermal"><div class="t-header">🚌 TATAPAY</div><div style="font-size:12px;line-height:1.9;">GIE:${_escH(t.gie)} = ${_escH(t.vehicle)} = Ligne:${_escH(t.ligne)}<br>Trajet: ${_escH(t.from)}-->${_escH(t.to)}<br>Section: ${t.section} == Prix: ${t.price} FCFA<br>Date: ${t.date} ${t.time||''}</div><div class="t-sn">SN: ${t.sn} == Zone:${_escH(t.zone)}<br>${tpCancelled().includes(t.sn)?'<b style="color:#DF0024;">❌ ANNULÉ</b>':'✅ Validé'}${offline?' · 📴 hors-ligne':''}</div></div></div>`).join('');}
 
 // ══ ITINÉRAIRE DU TRAJET : le chemin réellement suivi par le bus depuis que le passager a payé son ticket ══
-let tripMap=null,tripLayer=null,tripTimer=null,tripMe=null,tripWatch=null,tripFitted=false,tripPoll=null,tripFollow=true,tripBounds=[],tripDest=null,tripDestLine=null,tripTrail=null,tripTrailPts=[],tripD0=null,tripLastFit=null,tripArrBuzz=false;
+let tripMap=null,tripLayer=null,tripTimer=null,tripMe=null,tripWatch=null,tripFitted=false,tripPoll=null,tripFollow=true,tripBounds=[],tripDest=null,tripDestLine=null,tripTrail=null,tripTrailPts=[],tripD0=null,tripLastFit=null,tripArrBuzz=false,tripHasRoute=false;
 // Position en direct du téléphone (le passager est dans le bus) : le point orange avance avec lui, sans attendre la mise à jour
 function _tripGpFresh(){const g=window._tripPos;return !!(g&&Date.now()-g.t<180000);}
 function _tripFollowBtn(){const b=document.getElementById('tripFollowBtn');if(b)b.textContent=tripFollow?'🗺️ Vue d\'ensemble':'📍 Me suivre';}
@@ -6462,10 +6462,6 @@ function _tripMoveMe(follow){
   const g=window._tripPos,ll=[g.lat,g.lng];
   if(!tripMe){tripMe=L.marker(ll,{icon:L.divIcon({className:'tpMe',html:'<div class="tpMeDot"></div>',iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:1000}).bindTooltip('📍 Vous',{permanent:true,direction:'top',offset:[0,-12]}).addTo(tripMap);}
   else tripMe.setLatLng(ll);
-  // Trace verte du chemin déjà fait : on voit le point avancer
-  const lp=tripTrailPts[tripTrailPts.length-1];
-  if(!lp||_haversineKm(lp[0],lp[1],g.lat,g.lng)>=0.01){tripTrailPts.push(ll);if(tripTrailPts.length>600)tripTrailPts.shift();}
-  if(!tripTrail)tripTrail=L.polyline(tripTrailPts,{color:'#22c55e',weight:6,opacity:.95}).addTo(tripMap);else tripTrail.setLatLngs(tripTrailPts);
   if(follow&&tripFollow){
     if(tripDest&&Number.isFinite(tripDest.lat)&&Number.isFinite(tripDest.lng)){
       // Cadre « moi + arrivée » : le point vert se rapproche du point rouge au fil du trajet
@@ -6479,7 +6475,9 @@ function _tripUpdateDest(){
     if(!tripMap||!tripDest||!_tripGpFresh())return;
     const g=window._tripPos,km=_haversineKm(g.lat,g.lng,tripDest.lat,tripDest.lng),to=(window._tripTicket&&window._tripTicket.to)||'';
     const pts=[[g.lat,g.lng],[tripDest.lat,tripDest.lng]];
-    if(!tripDestLine)tripDestLine=L.polyline(pts,{color:'#ef4444',weight:4,opacity:.9,dashArray:'4 8'}).addTo(tripMap);else tripDestLine.setLatLngs(pts);
+    // Un seul trait : la ligne droite ne sert que si le parcours montée → arrivée n'est pas encore connu
+    if(tripHasRoute){if(tripDestLine){tripMap.removeLayer(tripDestLine);tripDestLine=null;}}
+    else if(!tripDestLine)tripDestLine=L.polyline(pts,{color:'#ef4444',weight:4,opacity:.9,dashArray:'4 8'}).addTo(tripMap);else tripDestLine.setLatLngs(pts);
     const el=document.getElementById('tripDistInfo');if(!el)return;
     const d=km<1?(Math.max(10,Math.round(km*100)*10))+' m':km.toFixed(1)+' km';
     el.style.display='block';
@@ -6517,7 +6515,7 @@ function _tripStartWatch(){
   clearInterval(tripPoll);
   tripPoll=setInterval(()=>{try{navigator.geolocation.getCurrentPosition(_tripGotPos,()=>{},{enableHighAccuracy:true,maximumAge:0,timeout:8000});}catch(e){}},5000);
 }
-function _tripStopWatch(){clearInterval(tripPoll);tripPoll=null;if(tripWatch!=null){try{navigator.geolocation.clearWatch(tripWatch);}catch(e){}tripWatch=null;}if(tripMe&&tripMap){try{tripMap.removeLayer(tripMe);}catch(e){}}if(tripDestLine&&tripMap){try{tripMap.removeLayer(tripDestLine);}catch(e){}}if(tripTrail&&tripMap){try{tripMap.removeLayer(tripTrail);}catch(e){}}tripTrail=null;tripTrailPts=[];tripD0=null;tripLastFit=null;tripArrBuzz=false;tripMe=null;tripDestLine=null;tripDest=null;tripFitted=false;window._tripPos=null;const di=document.getElementById('tripDistInfo');if(di)di.style.display='none';}
+function _tripStopWatch(){clearInterval(tripPoll);tripPoll=null;if(tripWatch!=null){try{navigator.geolocation.clearWatch(tripWatch);}catch(e){}tripWatch=null;}if(tripMe&&tripMap){try{tripMap.removeLayer(tripMe);}catch(e){}}if(tripDestLine&&tripMap){try{tripMap.removeLayer(tripDestLine);}catch(e){}}if(tripTrail&&tripMap){try{tripMap.removeLayer(tripTrail);}catch(e){}}tripTrail=null;tripTrailPts=[];tripD0=null;tripLastFit=null;tripArrBuzz=false;tripMe=null;tripDestLine=null;tripDest=null;tripFitted=false;tripHasRoute=false;window._tripPos=null;const di=document.getElementById('tripDistInfo');if(di)di.style.display='none';}
 function _tkStart(t){
   try{
     if(t.ts&&t.ts.seconds)return t.ts.seconds*1000;if(typeof t.ts==='number')return t.ts;
@@ -6693,6 +6691,7 @@ async function tripLoad(){
     const r=tripCut(all,st);
     let H=null;try{H=await tripHistory(t,st,all);}catch(e){console.warn('[trip hist]',e);}
     const live=r.pts.length>=2;
+    tripHasRoute=!!H;
     if(!live&&!H){
       try{if(!tripDest)tripDest=await stopLL(t.busUid,t.to);}catch(e){}
       if(tripDest){
@@ -6746,14 +6745,14 @@ async function tripLoad(){
     const layers=[],bounds=[];
     if(H){
       const hl=H.pts.map(x=>[x.a,x.o]);bounds.push(...hl);
-      layers.push(L.polyline(hl,{color:'#0ea5e9',weight:6,opacity:.8,dashArray:'10 8'}));
+      layers.push(L.polyline(hl,{color:'#2563eb',weight:6,opacity:.9}));
       const _ap=(H.dest&&Number.isFinite(H.dest.lat)&&Number.isFinite(H.dest.lng))?[H.dest.lat,H.dest.lng]:hl[hl.length-1];bounds.push(_ap);
       layers.push(L.circleMarker(_ap,{radius:9,color:'#fff',weight:3,fillColor:'#DF0024',fillOpacity:1}).bindTooltip('🏁 Arrivée : '+t.to,{permanent:true,direction:'top'}));
       if(!live)layers.push(L.circleMarker(hl[0],{radius:9,color:'#fff',weight:3,fillColor:'#3b82f6',fillOpacity:1}).bindTooltip('🔵 Votre montée : '+t.from,{permanent:true,direction:'right'}));
     }
     if(live){
       const ll=r.pts.map(x=>[x.a,x.o]);bounds.push(...ll);
-      layers.push(L.polyline(ll,{color:'#7c3aed',weight:6,opacity:.9}));
+      if(!H)layers.push(L.polyline(ll,{color:'#2563eb',weight:6,opacity:.9}));
       layers.push(L.circleMarker(ll[0],{radius:9,color:'#fff',weight:3,fillColor:'#3b82f6',fillOpacity:1}).bindTooltip('🔵 Votre montée : '+t.from,{permanent:true,direction:'right'}));
       if(r.ended||!gpOk)layers.push(L.circleMarker(ll[ll.length-1],{radius:9,color:'#fff',weight:3,fillColor:r.ended?'#DF0024':'#f59e0b',fillOpacity:1}).bindTooltip(r.ended?'🏁 Fin du trajet':'🚌 Vous êtes ici (dans le bus)',{permanent:true,direction:'top'}));
     }else if(cur&&!gpOk){
