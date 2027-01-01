@@ -440,13 +440,10 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
     </div>
     <div id="fieldPhone" style="display:none"><div class="input-wrap"><label class="input-label">Numéro où vous joindre *</label><input class="input-field" id="authPhone" type="tel" placeholder="77 123 45 67"/><div style="font-size:11px;color:#FDEF42;margin-top:6px;line-height:1.5;">Mettez un numéro où vous êtes joignable.</div></div></div>
     <div id="fieldAboCGU" style="display:none;margin-bottom:14px;"><div style="background:#FDEF4214;border:1px solid #FDEF4255;border-radius:12px;padding:10px 14px;font-size:12px;line-height:1.6;margin-bottom:8px;"><span id="aboNote" style="display:none;">💳 Abonnement <b>100 FCFA par mois</b>.<br></span>🚫 Une seule inscription par personne.</div><label style="display:flex;gap:8px;font-size:11px;color:#888;line-height:1.5;"><input type="checkbox" id="authAboCGU"/><span>J'accepte les <span onclick="event.preventDefault();openModal('modalCGU')" style="color:#0ea5e9;text-decoration:underline;">Conditions Générales</span> et la <span onclick="event.preventDefault();openModal('modalPrivacy')" style="color:#0ea5e9;text-decoration:underline;">Politique de confidentialité</span>.</span></label></div>
+    <div id="fieldsPresident" style="display:none;"><div class="input-wrap"><label class="input-label">Nom de votre GIE *</label><input class="input-field" id="authPresGie" placeholder="ex: DPL"/></div></div>
     <div id="fieldsReceiver" style="display:none;">
       <div style="background:#FF6B0010;border:1px solid #FF6B0033;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#FF6B00;line-height:1.6;">🎫 Receveur AFTU / CAPTRANS : indiquez le bus sur lequel vous travaillez. Votre compte est ensuite prêt à encaisser les tickets.</div>
-      <div style="background:#0ea5e912;border:1px solid #0ea5e944;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#7dd3fc;line-height:1.7;">
-        📋 <b>Prérequis</b><br/>
-        • Âge : 18 à 55 ans<br/>
-        • Niveau d'études : sait lire, écrire et compter (niveau CM2 minimum)
-      </div>
+      
       <div style="background:#1DA1F218;border:1px solid #1DA1F244;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:12px;color:#9bd4ff;line-height:1.6;">📲 <b>Paiements Wave / Orange Money</b><br/>Les clients paieront en scannant votre QR Wave / Orange Money collé dans le bus (ils ne tapent pas votre numéro). Ce numéro sert à retrouver vos paiements : vérifiez que c'est bien celui de votre compte Wave ou Orange Money.</div>
       <div class="input-wrap"><label class="input-label">Opérateur *</label><select class="input-field" id="authRecvPayOp"><option value="">Choisir…</option><option value="wave">🌊 Wave</option><option value="orange">🟠 Orange Money</option><option value="none">Je n'ai ni Wave ni Orange Money</option></select></div>
       <div class="input-wrap" id="authRecvPayNumWrap"><label class="input-label">Numéro Wave / Orange Money (laissez vide si c'est le même que votre téléphone)</label><input class="input-field" id="authRecvPayNum" type="tel" inputmode="tel" placeholder="ex: 77 123 45 67"/></div>
@@ -456,7 +453,10 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
       <div class="input-wrap"><label class="input-label">Ligne *</label><input class="input-field" id="authRecvLigne" placeholder="ex: 23"/></div>
       <div class="input-wrap"><label class="input-label">Trajet (départ → arrivée) *</label><input class="input-field" id="authRecvTrajet" placeholder="ex: Petersen → Guédiawaye"/></div>
       <div class="input-wrap"><label class="input-label">Dépôt *</label><input class="input-field" id="authRecvZone" placeholder="ex: Thiaroye"/></div>
-      <div class="input-wrap"><label class="input-label">Photo (selfie) *</label><input class="input-field" id="authRecvPhoto" type="file" accept="image/*"/></div>
+      <div class="input-wrap"><label class="input-label">Prénom du chauffeur *</label><input class="input-field" id="authChPrenom" type="text" placeholder="ex: Moussa"/></div>
+        <div class="input-wrap"><label class="input-label">Nom du chauffeur *</label><input class="input-field" id="authChNom" type="text" placeholder="ex: Diop"/></div>
+        <div class="input-wrap"><label class="input-label">Numéro du chauffeur *</label><input class="input-field" id="authChTel" type="tel" placeholder="77 123 45 67"/></div>
+        <div class="input-wrap"><label class="input-label">Photo (selfie) *</label><input class="input-field" id="authRecvPhoto" type="file" accept="image/*"/></div>
       <div class="input-wrap"><label class="input-label">Pièce d'identité (CNI) — Recto *</label><input class="input-field" id="authRecvIdDocRecto" type="file" accept="image/*,.pdf"/></div>
       <div class="input-wrap"><label class="input-label">Pièce d'identité (CNI) — Verso *</label><input class="input-field" id="authRecvIdDocVerso" type="file" accept="image/*,.pdf"/></div>
       <div class="input-wrap"><label class="input-label">CV (optionnel)</label><input class="input-field" id="authRecvCV" type="file" accept="image/*,.pdf"/></div>
@@ -603,6 +603,12 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
           <div style="font-weight:800;font-size:14px;margin-bottom:12px;">🚌 QR Marchand officiel</div>
           <div id="recvBusQRWrap"></div>
           <button onclick="openBusQRSheet()" class="btn btn-secondary btn-full" style="margin-top:12px;font-size:13px;">🖨️ Imprimer les QR (4 coins du bus)</button>
+        </div>
+        <div style="background:#ffffff08;border:1px solid #DF002455;border-radius:18px;padding:16px;margin-bottom:16px;">
+          <div style="font-weight:800;font-size:14px;margin-bottom:10px;">🚨 Alerter le président du GIE</div>
+          <select class="input-field" id="recvAlertType" style="margin-bottom:8px;"><option>Panne</option><option>Accident</option><option>Retard</option><option>Autre</option></select>
+          <input class="input-field" id="recvAlertMsg" maxlength="200" placeholder="Que se passe-t-il ?" style="margin-bottom:8px;"/>
+          <button class="btn btn-full" style="background:#DF0024;color:#fff;" onclick="recvAlerter(this)">Envoyer l'alerte</button>
         </div>
         <div style="background:#ffffff08;border:1px solid #0ea5e933;border-radius:18px;padding:16px;margin-bottom:16px;">
           <div style="font-weight:800;font-size:14px;margin-bottom:10px;">📍 Partage de position du bus</div>
@@ -827,6 +833,13 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
   </div>
 </div>
 
+<div class="screen" id="screenPresident" style="background:#030b14;">
+  <div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #0ea5e922;">
+    <div><div style="font-size:10px;color:#0ea5e9;letter-spacing:2px;">PRÉSIDENT GIE</div><div style="font-weight:900;font-size:18px;" id="presGreet">—</div></div>
+    <button onclick="doLogout()" style="background:#ffffff10;border:none;border-radius:10px;padding:7px 12px;color:#aaa;cursor:pointer;">Déco</button>
+  </div>
+  <div style="flex:1;overflow-y:auto;" id="presHost"></div>
+</div>
 <div class="screen" id="screenDirecteur" style="background:#030b14;">
   <div style="height:3px;background:linear-gradient(90deg,#009A44 33%,#FDEF42 33% 66%,#DF0024 66%);"></div>
   <div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #0ea5e922;background:#050d18;position:sticky;top:0;z-index:20;">
@@ -837,7 +850,21 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
     <button onclick="doLogout()" style="background:#ffffff10;border:none;border-radius:10px;padding:7px 12px;color:#aaa;font-family:'Space Grotesk',sans-serif;font-size:12px;cursor:pointer;">Déco</button>
   </div>
   <div style="flex:1;overflow-y:auto;">
-    <div class="tab-content active" id="dirTab-home" style="padding:18px 16px;">
+    <div class="tab-content" id="dirTab-gie" style="padding:14px 16px;"><div id="gieBox">Chargement…</div><div id="gieMap" style="display:none;height:55vh;border-radius:14px;overflow:hidden;margin-top:10px;"></div><div id="gieSub" style="margin-top:10px;"></div></div>
+    <div class="tab-content active" id="dirTab-map" style="padding:14px 16px;">
+      <div id="dsCount" style="font-weight:900;color:#7dd3fc;margin-bottom:8px;">Chargement…</div>
+      <div id="dsMap" style="height:55vh;border-radius:14px;overflow:hidden;background:#0a1a26;margin-bottom:12px;"></div>
+      <div id="dsBuses"></div>
+    </div>
+    <div class="tab-content" id="dirTab-alerts" style="padding:14px 16px;">
+      <div id="dsReports">Aucun signalement.</div>
+      <div id="dsAuto"></div>
+    </div>
+    <div class="tab-content" id="dirTab-drivers" style="padding:14px 16px;">
+      <div id="dsPending"></div>
+      <div id="dsDrivers">Chargement…</div>
+    </div>
+    <div class="tab-content" id="dirTab-home" style="padding:18px 16px;">
       <div class="dir-rev-card" style="margin-bottom:16px;">
         <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#009A44 33%,#FDEF42 33% 66%,#DF0024 66%);border-radius:20px 20px 0 0;"></div>
         <div style="font-size:11px;color:#0ea5e988;margin-bottom:2px;">GIE / Organisation</div>
@@ -922,9 +949,10 @@ body.print-qr #qrSheet .qrCell canvas,body.print-qr #qrSheet .qrCell img{width:8
   </div>
   <div class="dir-nav">
     <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#009A44 33%,#FDEF42 33% 66%,#DF0024 66%);"></div>
-    <button class="dir-nav-btn active" id="dnav-home" onclick="switchDirTab('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Dashboard</button>
-    <button class="dir-nav-btn" id="dnav-owners" onclick="switchDirTab('owners')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8l5 3v5h-5V8z"/></svg>Propriétaires</button>
-    <button class="dir-nav-btn" id="dnav-receivers" onclick="switchDirTab('receivers')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>Receveurs</button>
+    <button class="dir-nav-btn" id="dnav-gie" onclick="switchDirTab('gie')" style="font-size:13px;">🏢<br>GIE</button>
+    <button class="dir-nav-btn active" id="dnav-map" onclick="switchDirTab('map')" style="font-size:13px;">🗺️<br>Carte des bus</button>
+    <button class="dir-nav-btn" id="dnav-drivers" onclick="switchDirTab('drivers')" style="font-size:13px;">👨‍✈️<br>Chauffeurs</button>
+    <button class="dir-nav-btn" id="dnav-alerts" onclick="switchDirTab('alerts')" style="font-size:13px;">🔔<br>Alertes <b id="dsBadge" style="color:#DF0024;"></b></button>
   </div>
 </div>
 
@@ -1828,7 +1856,7 @@ function roleBadge(r){const c={passenger:'#009A44',receiver:'#FF6B00',owner:'#7c
 function fmt(n){return Math.round(n||0).toLocaleString('fr-FR');}
 
 const PRO_ROLES=['receiver','admin'];
-const ROLE_LABEL={passenger:'Client',receiver:'Receveur',admin:'Admin'};
+const ROLE_LABEL={passenger:'Client',receiver:'Receveur',admin:'Admin',president:'Président GIE'};
 window.splashView=(v)=>{
   const m=document.getElementById('splashMain'),p=document.getElementById('splashPro');
   if(m)m.style.display=v==='pro'?'none':'flex';
@@ -1836,13 +1864,13 @@ window.splashView=(v)=>{
 };
 window.goSplash=()=>{show('screenSplash');splashView(PRO_ROLES.includes(S.authRole)?'pro':'main');};
 // Liens directs : /?role=receveur  /?role=proprio  /?role=directeur  /?role=passager  (+ &mode=login pour la connexion)
-const DEEP_ROLES={passager:'passenger',passenger:'passenger',client:'passenger',receveur:'receiver',receiver:'receiver',admin:'admin'};
+const DEEP_ROLES={passager:'passenger',passenger:'passenger',client:'passenger',receveur:'receiver',receiver:'receiver',admin:'admin',directeur:'directeur',president:'president'};
 let _deepLink=(()=>{
   try{
     const q=new URLSearchParams(location.search);
     const r=DEEP_ROLES[(q.get('role')||'').toLowerCase()];
     if(!r)return null;
-    return{role:r,mode:(q.get('mode')||'').toLowerCase()==='login'?'login':'register'};
+    return{role:r,mode:r==='directeur'||(q.get('mode')||'').toLowerCase()==='login'?'login':'register'};
   }catch(e){return null;}
 })();
 function applyDeepLink(){if(!_deepLink)return;const d=_deepLink;_deepLink=null;goAuth(d.mode,d.role);}
@@ -1862,7 +1890,7 @@ window.goAuth=(mode,role)=>{
   // visuellement d'un précédent passage, ses champs restaient cachés jusqu'à cliquer sur
   // un autre onglet puis y revenir.
   setRole(S.authRole||'passenger');
-  {const sw=document.getElementById('authSwitchLink')?.parentElement;if(sw)sw.style.display=S.authRole==='admin'?'none':'block';}
+  {const sw=document.getElementById('authSwitchLink')?.parentElement;if(sw)sw.style.display=['admin','directeur'].includes(S.authRole)?'none':'block';}
   aboInfoPage();
 };
 // Page d'information affichée à l'inscription d'un client quand l'abonnement est activé
@@ -2010,12 +2038,13 @@ window.setRole=async(r)=>{
   Object.entries(tabIds).forEach(([role,id])=>{const btn=document.getElementById(id);if(btn)btn.style.cssText=`background:${role===r?colors[role]:'transparent'};color:${role===r?'var(--w)':'#888'};font-size:11px;`;if(btn)btn.style.display=tabs.includes(role)?'inline-block':'none';});
     const bar=document.getElementById('authRoleTabs');if(bar)bar.style.display=tabs.length>1?'flex':'none';
   {const gb=document.getElementById('guestBtn');if(gb){gb.style.display='none';gb.textContent=r==='receiver'?'Entrer sans compte (receveur invité)':'Entrer sans compte (passager invité)';}}
-  const ttl=document.getElementById('authTitle');if(ttl)ttl.textContent=(S.isReg?'Inscription':'Connexion')+(tabs.length===1?' · '+(ROLE_LABEL[r]||''):'');
+  const ttl=document.getElementById('authTitle');if(ttl)ttl.textContent=(S.isReg?'Inscription':'Connexion')+(tabs.length===1?' · '+(ROLE_LABEL[r]||(r==='directeur'?'Directeur':'')):'');
   ['fieldsReceiver'].forEach(id=>document.getElementById(id).style.display='none');
   document.getElementById('fieldAboCGU').style.display=(S.isReg&&r==='passenger')?'block':'none';
   {const note=document.getElementById('aboNote');if(note){note.style.display='none';if(S.isReg&&r==='passenger')getDoc(doc(db,'config','abonnement')).then(x=>{note.style.display=x.data()?.actif?'inline':'none';}).catch(e=>console.warn('[abo note]',e));}}
   {const fl=document.getElementById('fieldLang');if(fl){fl.style.display=(S.isReg&&r==='passenger')?'block':'none';if(S.isReg&&r==='passenger'){if(!S.regLang)S.regLang=S.lang||'fr';setAppLang(S.regLang,false);}}}
   if(S.isReg&&r==='receiver'){document.getElementById('fieldsReceiver').style.display='block';}
+  document.getElementById('fieldsPresident').style.display=S.isReg&&r==='president'?'block':'none';
   {const po=document.getElementById('authRecvPayOp');if(po&&!po._wired){po._wired=true;po.addEventListener('change',()=>{const w=document.getElementById('authRecvPayNumWrap');if(w)w.style.display=po.value==='none'?'none':'block';});}}
 };
 async function loadDirecteurList(){
@@ -2110,7 +2139,7 @@ function watchReceiverApproval(uid){
   unsubPending=onSnapshot(doc(db,'users',uid),snap=>{
     if(!snap.exists())return;
     const d=snap.data();
-    if(d.role==='receiver'&&d.status==='approved'){S.uid=uid;S.role='receiver';S.profile=d;loginUI();}
+    if(['receiver','president'].includes(d.role)&&d.status==='approved'){S.uid=uid;S.role=d.role;S.profile=d;loginUI();}
     else if(S.profile&&S.uid===uid){S.profile={...S.profile,...d};}
   },e=>console.warn('[watchReceiverApproval]',e));
 }
@@ -2135,9 +2164,12 @@ window.doAuth=async()=>{
         if(!_g('authRecvVehicle')){loader('',false);notify('⚠️','Bus','Entrez le numéro de votre bus.');return;}
         if(!_g('authRecvLigne')){loader('',false);notify('⚠️','Ligne','Entrez votre ligne.');return;}
         if(!_g('authRecvTrajet')){loader('',false);notify('⚠️','Trajet','Entrez le trajet (départ → arrivée).');return;}
-        if(!_g('authRecvZone')){loader('',false);notify('⚠️','Dépôt','Entrez votre dépôt.');return;}
+        if(!_g('authChPrenom')||!_g('authChNom')){loader('',false);notify('⚠️','Chauffeur','Entrez le prénom et le nom du chauffeur.');return;}
+      if(!/^\+?\d{9,15}$/.test(_g('authChTel').replace(/[\s.-]/g,''))){loader('',false);notify('⚠️','Chauffeur','Entrez un numéro valide pour le chauffeur.');return;}
+      if(!_g('authRecvZone')){loader('',false);notify('⚠️','Dépôt','Entrez votre dépôt.');return;}
       }
-      if(S.authRole!=='passenger'&&S.authRole!=='receiver'){loader('',false);notify('⚠️','Compte','Ce type de compte n\'est pas disponible.');return;}
+      if(S.authRole==='president'&&!document.getElementById('authPresGie').value.trim()){loader('',false);notify('⚠️','GIE','Entrez le nom de votre GIE.');return;}
+      if(!['passenger','receiver','president'].includes(S.authRole)){loader('',false);notify('⚠️','Compte','Ce type de compte n\'est pas disponible.');return;}
       const telU=normTel(document.getElementById('authPhone').value);
       if(!/^\d{9,15}$/.test(telU)){loader('',false);notify('⚠️','Téléphone','Entrez un numéro de téléphone valide.');return;}
       if(S.authRole==='passenger'&&!document.getElementById('authAboCGU').checked){loader('',false);notify('⚠️','Conditions','Veuillez accepter les conditions et la politique de confidentialité.');return;}
@@ -2167,6 +2199,8 @@ window.doAuth=async()=>{
         const walletId='TP-'+uid.slice(0,6).toUpperCase();
         await setDoc(doc(db,'users',uid),{walletId,name,email,phone,role:'passenger',status:'approved',balance:WELCOME_BALANCE,lang:S.regLang||S.lang||'fr',createdAt:serverTimestamp()});
         await setDoc(doc(db,'wallets',walletId),{uid,role:'passenger'});
+      }else if(S.authRole==='president'){
+        await setDoc(doc(db,'users',uid),{walletId:'PR-'+uid.slice(0,6).toUpperCase(),name,email,phone,role:'president',status:'pending',gie:document.getElementById('authPresGie').value.trim(),createdAt:serverTimestamp()});
       }else if(S.authRole==='receiver'){
         const payOpSel=document.getElementById('authRecvPayOp')?.value||'';
         if(!payOpSel){loader('',false);notify('⚠️','Wave / Orange Money','Choisissez votre opérateur, ou « Je n\'ai ni Wave ni Orange Money ».');return;}
@@ -2188,7 +2222,7 @@ window.doAuth=async()=>{
         loader('Finalisation…');
         const walletId='RV-'+uid.slice(0,6).toUpperCase();
         const _g2=id=>(document.getElementById(id)?.value||'').trim();
-        const busInfo={gie:_g2('authRecvGie').trim()||'AFTU / CAPTRANS',vehicle:_g2('authRecvVehicle').toUpperCase().replace(/\s+/g,''),ligne:_g2('authRecvLigne'),trajet:_g2('authRecvTrajet'),section:1,zone:_g2('authRecvZone')};
+        const busInfo={gie:_g2('authRecvGie').trim()||'AFTU / CAPTRANS',vehicle:_g2('authRecvVehicle').toUpperCase().replace(/\s+/g,''),ligne:_g2('authRecvLigne'),trajet:_g2('authRecvTrajet'),section:1,zone:_g2('authRecvZone'),chauffeurPrenom:_g2('authChPrenom'),chauffeurNom:_g2('authChNom'),chauffeurPhone:_g2('authChTel')};
         const recvDoc={walletId,name,email,phone,role:'receiver',status:'pending',directeurUid:'',...(payNum?{payNumber:payNum,payOp:payOpSel}:{}),...busInfo,today:0,count:0,balance:0,linkedOwnerUids:[],pendingOwnerUids:[],approvedOwnerUids:[],createdAt:serverTimestamp()};
         try{await setDoc(doc(db,'users',uid),recvDoc);}
         catch(eAct){
@@ -2319,7 +2353,7 @@ window.doGuest=async()=>{
   }
 };
 window.forgotPassword=async()=>{const email=document.getElementById('authEmail').value.trim().toLowerCase();if(!email){notify('⚠️','Email requis','Entrez votre email.');return;}try{await sendPasswordResetEmail(auth,email);notify('✅','Email envoyé','Vérifiez votre boîte mail.');}catch(e){notify('❌','Erreur',e.message);}};
-window.doLogout=async()=>{suiviArreter();carteFermer();detachListeners();try{clearCachedActiveTicket();}catch(e){}await signOut(auth);S={...S,role:null,uid:null,profile:null,expectedLoginRole:null};activeTicketData=null;hideDescendBtn();goAuth('login','passenger');};
+window.doLogout=async()=>{const roleAvant=S.role;suiviArreter();carteFermer();detachListeners();try{clearCachedActiveTicket();}catch(e){}await signOut(auth);S={...S,role:null,uid:null,profile:null,expectedLoginRole:null};activeTicketData=null;hideDescendBtn();goAuth('login',['president','directeur'].includes(roleAvant)?roleAvant:'passenger');};
 
 let _pendingAuthUser=null;
 async function attemptSessionRestore(user){
@@ -2345,7 +2379,7 @@ async function attemptSessionRestore(user){
         return;
       }
       S.expectedLoginRole=null;_pendingAuthUser=null;
-      S.uid=user.uid;S.profile=snap.data();S.role=S.profile.role;if(user.email===ADMIN_EMAIL){show('screenAdmin');loader('',false);loadAdminDashboard();startAdminRealtime();return;}if(['owner','chauffeur','directeur'].includes(S.role)){await signOut(auth);S.uid=null;S.profile=null;S.role=null;loader('',false);notify('⚠️','Compte retiré','Les comptes propriétaire, chauffeur et directeur ne sont plus utilisés.');return;}loginUI();
+      S.uid=user.uid;S.profile=snap.data();S.role=S.profile.role;if(user.email===ADMIN_EMAIL){show('screenAdmin');loader('',false);loadAdminDashboard();startAdminRealtime();return;}if(['owner','chauffeur'].includes(S.role)){await signOut(auth);S.uid=null;S.profile=null;S.role=null;loader('',false);notify('⚠️','Compte retiré','Les comptes propriétaire et chauffeur ne sont plus utilisés.');return;}loginUI();
     }else{
       // Compte Firebase sans profil (inscription interrompue, souvent réseau lent) : on le dit au lieu de revenir en silence à l'accueil
       loader('',false);await signOut(auth);show('screenSplash');
@@ -2549,7 +2583,7 @@ function refreshPassWalletQR(){
 }
 function loginUI(){
   const p=S.profile;detachListeners();
-  if(p&&p.role!=='passenger'&&p.role!=='receiver'){loader('',false);try{signOut(auth);}catch(e){}show('screenSplash');notify('⚠️','Compte non disponible','Seuls les comptes client et receveur sont disponibles.');return;}
+  if(p&&!['passenger','receiver','directeur','president'].includes(p.role)){loader('',false);try{signOut(auth);}catch(e){}show('screenSplash');notify('⚠️','Compte non disponible','Seuls les comptes client et receveur sont disponibles.');return;}
   if(p&&p.role==='passenger'&&p.lang)setAppLang(p.lang,false);
     if(p.status==='pending'){
     const icons={receiver:'🎫'};
@@ -2558,6 +2592,7 @@ function loginUI(){
     document.getElementById('pendingIcon').textContent=icons[p.role]||'⏳';
     document.getElementById('pendingTitle').textContent=titles[p.role]||'En attente';
     document.getElementById('pendingBody').textContent=bodies[p.role]||'En attente de validation.';
+    if(p.role==='president'){document.getElementById('pendingBody').textContent='Votre compte président doit être validé. Cet écran s\'ouvrira tout seul ensuite.';watchReceiverApproval(S.uid);}
     if(p.role==='receiver'){document.getElementById('pendingBody').innerHTML=`Votre inscription est en cours de validation par AFTU / CAPTRANS.<br><br>Dès qu'elle est validée, cet écran s'ouvre tout seul sur votre espace receveur.`;watchReceiverApproval(S.uid);}
     show('screenPending');loader('',false);return;
   }
@@ -2596,12 +2631,17 @@ function loginUI(){
     show('screenReceiver');notify('✅','Connecté',p.name);signalerPresence();
     // Le GPS démarre tout seul à l'ouverture (sans toucher le bouton) ; si déjà actif, on ne fait rien
     setTimeout(()=>{try{if(recvGeoWatchId==null&&typeof window.recvToggleGeo==='function')window.recvToggleGeo();}catch(e){console.warn('[auto gps]',e);}},1200);
+  }else if(S.role==='president'&&p.status==='approved'){
+    document.getElementById('presGreet').textContent=p.name;
+    show('screenPresident');
+    presLoad();
   }else if(S.role==='directeur'&&p.status==='approved'){
     document.getElementById('dirGreet').textContent=p.name;
     document.getElementById('dirOrgName').textContent=p.org||'—';
     document.getElementById('dirWalletId').textContent=p.walletId||'—';
     show('screenDirecteur');
     loadDirFullDashboard();
+    dsLoad();
     notify('✅','Bienvenue Directeur',p.name);
   }else if((S.role==='chauffeur'||S.role==='owner')&&p.status==='approved'){
     document.getElementById('chGreet').textContent=p.name;
@@ -4830,7 +4870,7 @@ async function loadAdminDashboard(){
     try{_uDocs=(await getDocs(collection(db,'users'))).docs;}
     catch(e1){
       console.warn('[admin] lecture globale refusée, lecture par rôle',e1);
-      const _roles=['passenger','receiver','owner','directeur','chauffeur'];
+      const _roles=['passenger','receiver','owner','directeur','chauffeur','president'];
       const _parts=await Promise.allSettled(_roles.map(r=>getDocs(query(collection(db,'users'),where('role','==',r)))));
       _uDocs=_parts.flatMap(x=>x.status==='fulfilled'?x.value.docs:[]);
       const _bad=_roles.filter((r,i)=>_parts[i].status==='rejected');
@@ -4849,10 +4889,10 @@ async function loadAdminDashboard(){
 }
 function dateInscription(u){const d=u.createdAt?.toDate?.();return d?d.toLocaleDateString('fr-FR')+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'—';}
 function renderDashNouveaux(){let box=document.getElementById('adminDashNouveaux');if(!box){box=document.createElement('div');box.id='adminDashNouveaux';box.style.marginBottom='16px';document.getElementById('adminDashPending').before(box);}const t=u=>u.createdAt?.toMillis?.()||0;const list=adminAllUsers.filter(t).sort((a,b)=>t(b)-t(a)).slice(0,20);box.innerHTML='<div style="font-weight:800;margin-bottom:8px;">🆕 Nouveaux inscrits</div>'+(list.map(u=>`<div class="admin-user-card"><div style="font-weight:800;font-size:14px;">${_escH(u.name||'—')}${u.guest?' (invité)':''}</div><div style="font-size:11px;color:#888;">${roleBadge(u.role)} 📅 Inscrit le ${dateInscription(u)}</div></div>`).join('')||'<div style="color:#555;font-size:13px;">Aucun inscrit</div>');}
-function renderDashPending(){renderDashNouveaux();const pendingDirs=adminAllUsers.filter(u=>u.status==='pending'&&u.role==='receiver');const cont=document.getElementById('adminDashPending');if(!pendingDirs.length){cont.innerHTML='<div style="text-align:center;color:#555;padding:16px;font-size:13px;">Aucun receveur en attente ✅</div>';return;}cont.innerHTML=pendingDirs.map(u=>renderAdminUserCard(u,true)).join('');}
+function renderDashPending(){renderDashNouveaux();const pendingDirs=adminAllUsers.filter(u=>u.status==='pending'&&['receiver','president'].includes(u.role));const cont=document.getElementById('adminDashPending');if(!pendingDirs.length){cont.innerHTML='<div style="text-align:center;color:#555;padding:16px;font-size:13px;">Aucun receveur en attente ✅</div>';return;}cont.innerHTML=pendingDirs.map(u=>renderAdminUserCard(u,true)).join('');}
 function renderAdminUserCard(u,compact=false,selectable=false){
   const date=dateInscription(u);
-  const extraInfo=u.role==='owner'?`<div style="font-size:11px;color:#888;">GIE: ${u.company||'—'}</div>`:u.role==='receiver'?`<div style="font-size:11px;color:#888;">CNI: ${u.cni||'—'} · ${_escH(u.address||'—')}</div>`:u.role==='chauffeur'?`<div style="font-size:11px;color:#888;">CNI: ${u.cni||'—'} · Bus: ${_escH(u.vehicle||'—')}</div>`:u.role==='directeur'?`<div style="font-size:11px;color:#888;">Org: ${u.org||'—'}</div>`:'';
+  const extraInfo=u.role==='president'?`<div style="font-size:11px;color:#0ea5e9;">Président · GIE: ${_escH(u.gie||'—')} · ${_escH(u.phone||'—')}</div>`:u.role==='owner'?`<div style="font-size:11px;color:#888;">GIE: ${u.company||'—'}</div>`:u.role==='receiver'?`<div style="font-size:11px;color:#888;">CNI: ${u.cni||'—'} · ${_escH(u.address||'—')}</div>`:u.role==='chauffeur'?`<div style="font-size:11px;color:#888;">CNI: ${u.cni||'—'} · Bus: ${_escH(u.vehicle||'—')}</div>`:u.role==='directeur'?`<div style="font-size:11px;color:#888;">Org: ${u.org||'—'}</div>`:'';
   const busInfo=(u.role==='receiver'||u.role==='chauffeur')&&u.gie?`<div style="font-size:11px;color:#009A44;margin-top:2px;">🚌 ${_escH(u.gie)} · ${_escH(u.vehicle)} · Ligne ${_escH(u.ligne)}</div>`:'';
   const linkedInfo=u.role==='receiver'&&(u.linkedOwnerUids||[]).length?`<div style="font-size:11px;color:#FF6B00;margin-top:2px;">🔗 ${(u.linkedOwnerUids||[]).length} propriétaire(s) lié(s)</div>`:'';
   const actions=buildAdminActions(u);
@@ -7456,4 +7496,198 @@ window.toggleBluetooth=async()=>{
   }
 };
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('[sw] registration failed',e));});}
+
+// ===== Espace directeur simplifié =====
+let dsMap=null,dsSubs=[],dsMarks={},dsRecv=[],dsDrv=[],dsPos={},dsTimer=null;
+const dsRow=(t,sub,extra='')=>`<div class="dir-card" style="margin-bottom:8px;cursor:pointer;" ${extra}><div style="font-weight:800;">${t}</div><div style="font-size:12px;color:#999;">${sub}</div></div>`;
+const dsLive=id=>{const p=dsPos[id];return !!p&&p.lat!=null&&p.lng!=null&&(!p.updatedAt||Date.now()-p.updatedAt.seconds*1000<300000);};
+function dsStop(){presStop();gieStop();dsSubs.forEach(u=>u());dsSubs=[];clearInterval(dsTimer);Object.values(dsMarks).forEach(m=>m.remove());dsMarks={};dsPos={};}
+function dsDraw(){
+  dsRecv.forEach(r=>{
+    if(dsLive(r.id)){
+      const p=dsPos[r.id],ll=[p.lat,p.lng],txt=_escH(`🚌 ${p.vehicle||r.vehicle||'—'} · Ligne ${p.ligne||r.ligne||'—'} · ${r.name||''}`);
+      if(!dsMarks[r.id]){dsMarks[r.id]=L.marker(ll).addTo(dsMap).bindPopup(txt);if(Object.keys(dsMarks).length===1)dsMap.setView(ll,13);}
+      else dsMarks[r.id].setLatLng(ll).setPopupContent(txt);
+    }else if(dsMarks[r.id]){dsMarks[r.id].remove();delete dsMarks[r.id];}
+  });
+  document.getElementById('dsCount').textContent=`${Object.keys(dsMarks).length} bus en ligne sur ${dsRecv.length}`;
+  document.getElementById('dsBuses').innerHTML=dsRecv.map(r=>dsRow(`${dsLive(r.id)?'🟢':'⚪'} ${_escH(r.vehicle||'Bus non assigné')}`,`Ligne ${_escH(r.ligne||'—')} · Receveur : ${_escH(r.name||'—')}`,`onclick="dsFocus('${r.id}')"`)).join('')||'Aucun bus.';
+}
+window.dsFocus=id=>{if(!dsMarks[id])return notify('📡','Hors ligne','Ce receveur ne partage pas sa position.');dsMap.setView(dsMarks[id].getLatLng(),16);dsMarks[id].openPopup();document.getElementById('dsMap').scrollIntoView();};
+const dsContact=u=>{
+  let n=String(u?.phone||'').replace(/[^\d+]/g,'');if(!n)return '<div style="font-size:12px;color:#888;margin-top:6px;">Aucun numéro enregistré.</div>';
+  let w=n.replace(/^\+|^00/,'');if(w.length===9&&w[0]==='7')w='221'+w;
+  return `<div style="display:flex;gap:8px;margin-top:8px;" onclick="event.stopPropagation()">${[['tel:'+n,'📞 Appeler'],['https://wa.me/'+w,'💬 WhatsApp'],['sms:'+n,'✉️ SMS']].map(([h,t])=>`<a class="btn btn-secondary" href="${h}" target="_blank" rel="noopener" style="flex:1;padding:9px 4px;font-size:12px;text-decoration:none;">${t}</a>`).join('')}</div>`;
+};
+const dsList=()=>{document.getElementById('dsDrivers').innerHTML=dsDrv.map(c=>dsRow('👨‍✈️ '+_escH(c.name||'—'),`${_escH(c.vehicle||'—')} · voir le receveur ›${dsContact(c)}`,`onclick="dsOpen('${c.id}')"`)).join('')||'Aucun chauffeur.';};
+window.dsBack=dsList;
+window.dsOpen=id=>{
+  const c=dsDrv.find(x=>x.id===id);
+  const info=u=>['phone','email','cni','address','vehicle','ligne','status'].map((k,i)=>`<div style="font-size:13px;margin-top:4px;">${['Téléphone','E-mail','CNI','Adresse','Bus','Ligne','Statut'][i]} : <b>${_escH(String(u[k]||'—'))}</b></div>`).join('');
+  const rs=dsRecv.filter(r=>[r.chauffeurUid,r.ownerUid,r.approvedOwnerUid,'r_'+r.id].includes(id));
+  document.getElementById('dsDrivers').innerHTML=`<button class="btn btn-secondary" onclick="dsBack()" style="margin-bottom:12px;">← Chauffeurs</button><div class="dir-card" style="margin-bottom:12px;"><b>👨‍✈️ Chauffeur : ${_escH(c.name||'—')}</b>${info(c)}${dsContact(c)}</div>`+(rs.map(r=>`<div class="dir-card" style="margin-bottom:12px;"><b>🎫 Receveur : ${_escH(r.name||'—')}</b> ${dsLive(r.id)?'🟢':'⚪'}${info(r)}${dsContact(r)}</div>`).join('')||'Aucun receveur lié à ce chauffeur.');
+};
+function dsAlerts(){
+  const card=document.getElementById('dir-alerts-card');if(card)document.getElementById('dsAuto').appendChild(card);
+  const types={bus_panne:'🔧 Panne',fraud_alert:'🚨 Fraude',bus_report:'📣 Signalement'};let first=true;
+  dsSubs.push(onSnapshot(query(collection(db,'notifications'),where('toUid','==',S.uid)),snap=>{
+    const list=snap.docs.map(d=>({id:d.id,...d.data()})).filter(a=>types[a.type]).sort((a,b)=>(b.ts?.seconds||Date.now()/1000)-(a.ts?.seconds||Date.now()/1000));
+    if(!first&&snap.docChanges().some(c=>c.type==='added'&&types[c.doc.data().type])){notify('🚨','Nouvelle alerte','Ouvrez l’onglet Alertes.');navigator.vibrate?.([300,150,300]);}
+    first=false;
+    const open=list.filter(a=>!a.processed).length;document.getElementById('dsBadge').textContent=open||'';
+    document.getElementById('dsReports').innerHTML=list.map(a=>{const c=dsDrv.find(x=>x.id===a.fromUid);return `<div class="dir-card" style="margin-bottom:10px;opacity:${a.processed?.5:1};"><b>${types[a.type]} · ${_escH(a.vehicle||'—')}</b><div style="font-size:13px;margin-top:4px;">${_escH(a.message||'')}</div><div style="font-size:11px;color:#888;margin-top:4px;">${_escH(a.chauffeurName||'—')} · ${a.ts?new Date(a.ts.seconds*1000).toLocaleString('fr-FR'):''}</div>${c?dsContact(c):''}${a.processed?'':`<button class="btn btn-primary btn-full" style="margin-top:8px;padding:9px;" onclick="dsDone('${a.id}')">Marquer comme traité</button>`}</div>`;}).join('')||'Aucun signalement.';
+  },e=>{console.warn(e);document.getElementById('dsReports').textContent='Impossible de charger les alertes.';}));
+}
+window.dsDone=async id=>{try{await updateDoc(doc(db,'notifications',id),{processed:true,read:true});}catch(e){notify('❌','Erreur',e.message);}};
+async function dsLoad(){
+  dsStop();gEl('dirTab-map').before(gEl('dirTab-gie'));switchDirTab('gie');gieLoad();
+  const pend=document.getElementById('dirPendingList');if(pend)document.getElementById('dsPending').appendChild(pend);
+  if(!dsMap){dsMap=L.map('dsMap').setView([14.75,-17.39],12);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(dsMap);}
+  setTimeout(()=>dsMap.invalidateSize(),200);
+  try{
+    const get=async(...w)=>(await getDocs(query(collection(db,'users'),...w))).docs.map(d=>({id:d.id,...d.data()}));
+    const mine=where('directeurUid','==',S.uid);
+    const [ch,ow,rv]=await Promise.all(['chauffeur','owner','receiver'].map(r=>get(where('role','==',r),mine)));
+    dsDrv=[...ch,...ow].filter(u=>u.status==='approved');
+    const all=new Map(rv.map(r=>[r.id,r]));
+    for(const c of dsDrv){try{(await get(where('role','==','receiver'),where('chauffeurUid','==',c.id))).forEach(r=>all.set(r.id,r));}catch(e){console.warn(e);}}
+    dsRecv=[...all.values()].filter(r=>r.status==='approved');
+    dsRecv.filter(r=>r.chauffeurNom&&!dsDrv.some(c=>[r.chauffeurUid,r.ownerUid,r.approvedOwnerUid].includes(c.id))).forEach(r=>dsDrv.push({id:'r_'+r.id,name:r.chauffeurPrenom+' '+r.chauffeurNom,phone:r.chauffeurPhone,vehicle:r.vehicle,ligne:r.ligne}));
+    dsList();dsDraw();dsAlerts();
+    dsRecv.forEach(r=>dsSubs.push(onSnapshot(doc(db,'bus_locations',r.id),n=>{dsPos[r.id]=n.exists()?n.data():null;dsDraw();},e=>console.warn(e))));
+    dsTimer=setInterval(dsDraw,30000);
+  }catch(e){console.warn(e);document.getElementById('dsCount').textContent='Chargement impossible. Vérifiez la connexion et reconnectez-vous.';}
+}
+// ===== Directeur : GIE et présidents =====
+const cleGIE=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim().replace(/^GIE /,'').replace(/ /g,'');
+let gieRecv=[],giePres=[],gieList=[],gieCur=null,gieDrv=[],gieMapObj=null,gieSubs=[],gieMarks={};
+const gEl=id=>document.getElementById(id);
+const gBtn=(txt,act,sec)=>`<button class="btn${sec?' btn-secondary':''}" style="width:100%;margin-top:8px;" onclick="${act}">${txt}</button>`;
+const gCard=(html,act='')=>`<div class="dir-card" style="margin-bottom:8px;${act?'cursor:pointer;':''}" ${act?`onclick="${act}"`:''}>${html}</div>`;
+function gieStop(){gieLine?.remove();gieLine=null;gieSubs.forEach(u=>u());gieSubs=[];Object.values(gieMarks).forEach(m=>m.remove());gieMarks={};}
+function gieClear(){presVue=false;gieStop();gEl('gieMap').style.display='none';gEl('gieSub').innerHTML='';}
+async function gieLoad(){
+  gieClear();gEl('gieBox').textContent='Chargement…';
+  try{
+    const snap=await getDocs(query(collection(db,'users'),where('role','==','receiver')));
+    gieRecv=snap.docs.map(d=>({id:d.id,...d.data()}));
+    const ps=await getDocs(query(collection(db,'users'),where('role','==','president')));
+    giePres=ps.docs.map(d=>d.data()).filter(u=>u.status==='approved').map(u=>({gie:u.gie,nom:u.name,tel:u.phone}));
+    gieHome();
+  }catch(e){console.warn('[gie]',e);gEl('gieBox').textContent='Impossible de charger les GIE : '+e.message;}
+}
+window.gieHome=()=>{
+  gieClear();
+  const m=new Map();
+  giePres.forEach(x=>{const k=cleGIE(x.gie);if(k&&!m.has(k))m.set(k,x.gie);});
+  gieList=[...m].map(([k,nom])=>({k,nom})).sort((a,b)=>a.nom.localeCompare(b.nom));
+  gEl('gieBox').innerHTML='<div style="font-weight:900;margin-bottom:10px;">Présidents de GIE</div>'+(gieList.map((g,i)=>{const p=giePres.find(x=>cleGIE(x.gie)===g.k);return gCard(`<b>👤 ${_escH(p.nom)}</b><div style="font-size:12px;color:#999;">Président du GIE ${_escH(g.nom)}</div>`,`gieOpen(${i})`);}).join('')||'Aucun président approuvé pour le moment.');
+};
+window.gieOpen=i=>{
+  gieClear();gieCur={...gieList[i],i};
+  const p=giePres.find(x=>cleGIE(x.gie)===gieCur.k);
+  gEl('gieBox').innerHTML=gBtn('← Tous les présidents','gieHome()',1)+`<div style="font-weight:900;font-size:20px;margin:12px 0;">🏢 ${_escH(gieCur.nom)}</div>`
+    +gCard(p?`<div>Prénom et nom : <b>${_escH(p.nom)}</b></div><div>Numéro : <b>${_escH(p.tel)}</b></div>${dsContact({phone:p.tel})}`:'Président non renseigné.')
+    +gBtn('🗺️ Carte des bus','gieCarte()')+gBtn('👨‍✈️ Les chauffeurs','gieChauffeurs()');
+};
+const gieBus=()=>gieRecv.filter(r=>cleGIE(r.gie)===gieCur.k);
+window.gieCarte=()=>{
+  gieClear();
+  const bus=gieBus(),pos={};
+  gEl('gieMap').style.display='block';
+  if(!gieMapObj){gieMapObj=L.map('gieMap').setView([14.75,-17.39],12);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(gieMapObj);}
+  setTimeout(()=>gieMapObj.invalidateSize(),200);
+  const draw=()=>{gEl('gieSub').innerHTML=`<b>${Object.keys(gieMarks).length} bus en ligne sur ${bus.length}</b>`+bus.map(r=>gCard(`${gieMarks[r.id]?'🟢':'⚪'} <b>${_escH(r.vehicle||'—')}</b> · Ligne ${_escH(r.ligne||'—')}`)).join('');};
+  draw();
+  bus.forEach(r=>gieSubs.push(onSnapshot(doc(db,'bus_locations',r.id),n=>{
+    const p=pos[r.id]=n.exists()?n.data():null;
+    const live=p&&p.lat!=null&&p.lng!=null&&(!p.updatedAt||Date.now()-p.updatedAt.seconds*1000<300000);
+    if(live){if(!gieMarks[r.id])gieMarks[r.id]=L.marker([p.lat,p.lng]).addTo(gieMapObj).bindPopup(_escH(`🚌 ${r.vehicle||'—'} · Ligne ${r.ligne||'—'}`));else gieMarks[r.id].setLatLng([p.lat,p.lng]);}
+    else if(gieMarks[r.id]){gieMarks[r.id].remove();delete gieMarks[r.id];}
+    draw();
+  },e=>console.warn(e))));
+};
+window.gieChauffeurs=()=>{
+  gieClear();
+  const m=new Map();
+  gieBus().forEach(r=>{const nom=`${r.chauffeurPrenom||''} ${r.chauffeurNom||''}`.trim(),k=nom?(r.chauffeurPhone||nom).replace(/\s/g,''):r.id;if(!m.has(k))m.set(k,{nom:nom||'Chauffeur non renseigné',tel:r.chauffeurPhone,recv:[]});m.get(k).recv.push(r);});
+  gieDrv=[...m.values()];
+  gEl('gieSub').innerHTML=gieDrv.map((c,i)=>gCard(`<b>👨‍✈️ ${_escH(c.nom)}</b><div style="font-size:12px;color:#999;">${_escH(c.tel||'—')} · Bus ${_escH(c.recv.map(r=>r.vehicle||'—').join(', '))} · voir le receveur ›</div>`,`gieChauffeur(${i})`)).join('')||'Aucun chauffeur dans ce GIE.';
+};
+window.gieChauffeur=i=>{
+  gieClear();const c=gieDrv[i];
+  gEl('gieSub').innerHTML=gBtn('← Les chauffeurs','gieChauffeurs()',1)+`<div style="display:flex;gap:8px;align-items:flex-start;margin-top:8px;"><div style="flex:1;min-width:0;">${gCard(`<b>👨‍✈️ ${_escH(c.nom)}</b><div style="font-size:13px;">Numéro : <b>${_escH(c.tel||'—')}</b></div><div style="font-size:13px;">Bus : <b>${_escH(c.recv.map(r=>r.vehicle||'—').join(', '))}</b></div>${dsContact({phone:c.tel})}`)}</div><div style="display:flex;flex-direction:column;gap:8px;">${c.recv.map((r,j)=>`<button class="btn" onclick="gieReceveur(${i},${j})">🎫 Receveur<br><small>${_escH(r.name||'—')}</small></button>`).join('')}</div></div>`;
+};
+let gieTrajets=[],gieLine=null;
+window.gieReceveur=async(i,j)=>{
+  gieClear();const r=gieDrv[i].recv[j];
+  gEl('gieSub').innerHTML=gBtn('← Le chauffeur',`gieChauffeur(${i})`,1)+gCard(`<b>🎫 Receveur : ${_escH(r.name||'—')}</b>`+[['Téléphone',r.phone],['Bus',r.vehicle],['Ligne',r.ligne],['Trajet',r.trajet],['Dépôt',r.zone],['Statut',r.status]].map(([a,b])=>`<div style="font-size:13px;">${a} : <b>${_escH(String(b||'—'))}</b></div>`).join('')+dsContact(r))+'<div style="font-weight:900;margin:12px 0 8px;">Trajets effectués</div><div id="gieTraj">Chargement…</div>';
+  const box=gEl('gieTraj');
+  try{
+    const snap=await getDocs(query(collection(db,'bus_traces'),where('busUid','==',r.id)));
+    if(!box.isConnected)return;
+    const pts=snap.docs.flatMap(d=>(d.data().points||[]).map(p=>({...p,ligne:d.data().ligne}))).sort((a,b)=>a.t-b.t);
+    gieTrajets=[];
+    pts.forEach(p=>{const g=gieTrajets[gieTrajets.length-1];if(g&&p.t-g[g.length-1].t<15*60000)g.push(p);else gieTrajets.push([p]);});
+    gieTrajets=gieTrajets.filter(g=>g.length>1).reverse().slice(0,30);
+    const h=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    box.innerHTML=gieTrajets.map((g,n)=>{const km=g.slice(1).reduce((t,p,x)=>t+_haversineKm(g[x].a,g[x].o,p.a,p.o),0);return gCard(`<b>${new Date(g[0].t).toLocaleDateString('fr-FR')}</b> · ${h(g[0].t)} à ${h(g[g.length-1].t)}<div style="font-size:12px;color:#999;">Ligne ${_escH(g[0].ligne||'—')} · environ ${km.toFixed(1)} km · voir sur la carte ›</div>`,`gieTrajet(${n})`);}).join('')||'Aucun trajet enregistré.';
+  }catch(e){console.warn('[trajets]',e);box.textContent='Impossible de charger les trajets : '+e.message;}
+};
+window.gieTrajet=n=>{
+  gEl('gieMap').style.display='block';
+  if(!gieMapObj){gieMapObj=L.map('gieMap').setView([14.75,-17.39],12);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(gieMapObj);}
+  gieLine?.remove();
+  gieLine=L.polyline(gieTrajets[n].map(p=>[p.a,p.o]),{color:'#0ea5e9',weight:5}).addTo(gieMapObj);
+  setTimeout(()=>{gieMapObj.invalidateSize();gieMapObj.fitBounds(gieLine.getBounds(),{padding:[30,30]});gEl('gieMap').scrollIntoView();},200);
+};
+window.recvAlerter=async btn=>{
+  const type=gEl('recvAlertType').value,msg=gEl('recvAlertMsg').value.trim();
+  btn.disabled=true;
+  try{
+    const snap=await getDocs(query(collection(db,'users'),where('role','==','president')));
+    const k=cleGIE(S.profile.gie),dest=snap.docs.filter(d=>d.data().status==='approved'&&cleGIE(d.data().gie)===k);
+    if(!k||!dest.length){notify('⚠️','Alerte non envoyée','Aucun président approuvé pour votre GIE.');return;}
+    await Promise.all(dest.map(d=>addDoc(collection(db,'notifications'),{toUid:d.id,type:type==='Panne'?'bus_panne':'bus_report',fromUid:S.uid,chauffeurName:S.profile.name||'',vehicle:S.profile.vehicle||'—',message:msg?type+' : '+msg:type,read:false,ts:serverTimestamp()})));
+    gEl('recvAlertMsg').value='';notify('✅','Alerte envoyée','Le président du GIE est prévenu.');
+  }catch(e){console.warn('[alerte]',e);notify('❌','Alerte non envoyée',e.message);}
+  finally{btn.disabled=false;}
+};
+let presAl=[],presUnsub=null,presVue=false,presErr='';
+function presStop(){if(presUnsub){presUnsub();presUnsub=null;}presAl=[];presVue=false;presErr='';}
+function presDraw(){
+  const n=presAl.filter(a=>!a.processed).length,b=gEl('presAlBtn');
+  if(b)b.textContent='🚨 Alertes des bus'+(n?' ('+n+')':'');
+  if(!presVue)return;
+  gEl('gieSub').innerHTML=presErr||presAl.map(a=>{const r=gieRecv.find(x=>x.id===a.fromUid);return gCard(`<div style="opacity:${a.processed?.5:1};"><b>${a.type==='bus_panne'?'🔧':'📣'} Bus ${_escH(a.vehicle||'—')}</b><div>${_escH(a.message||'')}</div><div style="font-size:11px;color:#888;">Receveur : ${_escH(a.chauffeurName||'—')} · ${a.ts?new Date(a.ts.seconds*1000).toLocaleString('fr-FR'):''}</div>${r?dsContact(r):''}${a.processed?'':gBtn('Marquer comme traité',`dsDone('${a.id}')`)}</div>`);}).join('')||'Aucune alerte.';
+}
+window.presAlertes=()=>{gieClear();presVue=true;presDraw();};
+function presEcouter(){
+  presStop();let first=true;
+  presUnsub=onSnapshot(query(collection(db,'notifications'),where('toUid','==',S.uid)),snap=>{
+    const ok=t=>t==='bus_panne'||t==='bus_report';
+    presAl=snap.docs.map(d=>({id:d.id,...d.data()})).filter(a=>ok(a.type)).sort((a,b)=>(b.ts?.seconds||Date.now()/1000)-(a.ts?.seconds||Date.now()/1000));
+    if(!first&&snap.docChanges().some(c=>c.type==='added'&&ok(c.doc.data().type))){notify('🚨','Nouvelle alerte','Un bus de votre GIE a envoyé une alerte.');navigator.vibrate?.([300,150,300]);}
+    first=false;presDraw();
+  },e=>{console.warn(e);presErr='Impossible de charger les alertes : '+_escH(e.message);presDraw();});
+}
+// ===== Espace président : mêmes vues, limitées à son GIE =====
+async function presLoad(){
+  const box=gEl('dirTab-gie');gEl('presHost').appendChild(box);box.classList.add('active');
+  gieClear();gEl('gieBox').textContent='Chargement…';
+  try{
+    const snap=await getDocs(query(collection(db,'users'),where('role','==','receiver')));
+    gieRecv=snap.docs.map(d=>({id:d.id,...d.data()}));
+    gieCur={k:cleGIE(S.profile.gie),nom:S.profile.gie};
+    gEl('gieBox').innerHTML=`<div style="font-weight:900;font-size:20px;">🏢 ${_escH(gieCur.nom)}</div>`+gBtn('🗺️ Carte des bus','gieCarte()')+gBtn('👨‍✈️ Les chauffeurs','gieChauffeurs()')+`<button id="presAlBtn" class="btn" style="width:100%;margin-top:8px;" onclick="presAlertes()">🚨 Alertes des bus</button>`;
+    presEcouter();
+  }catch(e){console.warn('[president]',e);gEl('gieBox').textContent='Impossible de charger votre GIE : '+e.message;}
+}
+window.switchDirTab=tab=>{
+  if(!['gie','map','drivers','alerts'].includes(tab))tab='drivers';
+  document.querySelectorAll('#screenDirecteur .tab-content').forEach(t=>t.classList.toggle('active',t.id==='dirTab-'+tab));
+  document.querySelectorAll('.dir-nav-btn').forEach(x=>x.classList.toggle('active',x.id==='dnav-'+tab));
+  if(tab==='map')setTimeout(()=>dsMap?.invalidateSize(),150);
+};
+const dsLogout=window.doLogout;window.doLogout=(...a)=>{dsStop();return dsLogout?.(...a);};
 </script>
